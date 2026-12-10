@@ -18,10 +18,10 @@
           },
           colors: {
             evergreen: {
-              950: '#071c15',
-              900: '#0d2b20',
-              800: '#144030',
-              700: '#1c5742',
+              950: '#06170f',
+              900: '#0b2518',
+              800: '#133a27',
+              700: '#1b5036',
             },
             cream: {
               50: '#fdfbf7',
@@ -29,13 +29,13 @@
               200: '#efe5d1',
             },
             crimson: {
-              600: '#c81e32',
-              700: '#a31626',
+              600: '#d63638',
+              700: '#b32426',
             },
             gold: {
-              400: '#f3c65f',
-              500: '#e0a932',
-              600: '#b88318',
+              400: '#f7d174',
+              500: '#f5c451',
+              600: '#c99722',
             }
           }
         }
@@ -44,7 +44,7 @@
   </script>
   <style>
     body {
-      background-color: #0d2b20;
+      background-color: #0b2518;
       color: #fdfbf7;
       overflow-x: hidden;
     }
@@ -135,23 +135,16 @@
             North Pole Exchange
           </h1>
           <p class="text-[11px] text-gold-400 font-medium tracking-wider uppercase mt-0.5">
-            1-to-1 Secret Santa & Task Board
+            Zero-Backend Secret Santa &amp; Task Board
           </p>
         </div>
       </div>
 
       <div class="flex items-center gap-2">
-        <!-- Active Event Pill (Shown when inside an event) -->
-        <div id="headerEventBadge" class="hidden items-center gap-2 bg-evergreen-800/90 border border-gold-500/30 px-3 py-1.5 rounded-xl">
-          <span class="text-xs text-cream-200">Code:</span>
-          <span id="headerEventCode" class="font-mono font-bold text-sm text-gold-400 tracking-wider">------</span>
-          <button id="copyCodeBtn" title="Copy Event Code" class="text-cream-200 hover:text-white p-1 rounded-lg hover:bg-evergreen-700 transition">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
-          </button>
-          <button id="leaveEventBtn" class="ml-1 text-xs font-medium text-crimson-600 bg-cream-50 px-2 py-0.5 rounded-lg hover:bg-cream-200 transition">
-            Switch
-          </button>
-        </div>
+        <!-- Quick Navigation Pills -->
+        <button id="navHomeBtn" class="hidden px-3 py-1.5 rounded-xl bg-evergreen-800 hover:bg-evergreen-700 border border-gold-500/25 text-xs font-semibold text-cream-100 transition">
+          🏠 Host / Home
+        </button>
 
         <!-- Snow Toggle -->
         <button id="toggleSnowBtn" title="Toggle Snowfall" class="p-2.5 rounded-xl bg-evergreen-800 hover:bg-evergreen-700 border border-gold-500/20 text-cream-50 transition flex items-center gap-1.5 text-xs font-medium">
@@ -165,497 +158,392 @@
   <!-- Main Content Area -->
   <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8 relative z-10">
 
-    <!-- Connection Status Banner -->
-    <div id="authLoadingBanner" class="mb-6 bg-evergreen-800/80 border border-gold-500/30 rounded-2xl p-4 flex items-center justify-center gap-3 text-sm text-cream-100">
-      <div class="w-4 h-4 border-2 border-gold-400 border-t-transparent rounded-full animate-spin"></div>
-      <span>Connecting to North Pole Post Office...</span>
-    </div>
+    <!-- ========================================================= -->
+    <!-- VIEW 1: ORGANIZER SETUP & DASHBOARD                       -->
+    <!-- ========================================================= -->
+    <section id="organizerView" class="space-y-8">
 
-    <!-- ========================================================= -->
-    <!-- VIEW 1: LANDING / CREATE OR JOIN EVENT                    -->
-    <!-- ========================================================= -->
-    <section id="landingView" class="hidden space-y-8">
       <!-- Hero Banner -->
-      <div class="bg-gradient-to-br from-evergreen-800 via-evergreen-900 to-evergreen-950 rounded-3xl p-6 sm:p-10 border border-gold-500/30 shadow-2xl relative overflow-hidden">
-        <div class="absolute -right-10 -top-10 text-9xl opacity-10 select-none pointer-events-none">🎄</div>
+      <div class="bg-gradient-to-br from-evergreen-800 via-evergreen-900 to-evergreen-950 rounded-3xl p-6 sm:p-9 border border-gold-500/30 shadow-2xl relative overflow-hidden">
+        <div class="absolute -right-8 -top-8 text-9xl opacity-10 select-none pointer-events-none">🎄</div>
         <div class="max-w-2xl">
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-gold-500/20 text-gold-400 border border-gold-500/30 mb-4">
-            ✨ Guaranteed 1-to-1 Derangement • Zero Self-Draws
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-gold-500/20 text-gold-400 border border-gold-500/30 mb-3">
+            ✨ 1-to-1 Derangement • Encrypted WhatsApp Links • Live Anonymous Board
           </span>
           <h2 class="font-serif text-3xl sm:text-4xl font-bold text-cream-50 leading-tight mb-3">
             Secret Santa Name Draw &amp; Anonymous Holiday Tasks
           </h2>
-          <p class="text-cream-200/90 text-sm sm:text-base leading-relaxed mb-6">
-            Organize a fair, one-time Secret Santa exchange where every person draws exactly one unique recipient—never themselves. Post anonymous challenges, festive clues, and gift wishlists on your private group board.
+          <p class="text-cream-200/90 text-sm sm:text-base leading-relaxed mb-5">
+            Run a guaranteed one-time Secret Santa draw where nobody draws their own name and every person gets 1 unique recipient. Send private encrypted WhatsApp links to each player—and share a live anonymous task &amp; wishlist board across all phones!
           </p>
           <div class="flex flex-wrap items-center gap-3">
             <button id="launchDemoBtn" class="px-5 py-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-evergreen-950 font-bold text-sm shadow-lg transition flex items-center gap-2">
-              <span>⚡</span> Try Live Demo Event
+              <span>⚡</span> Try Demo Event
             </button>
-            <span class="text-xs text-cream-200/70">Instant sample group with pre-drawn names &amp; anonymous posts</span>
+            <button id="openStandaloneBoardBtn" class="px-4 py-3 rounded-xl bg-evergreen-950/80 hover:bg-evergreen-800 text-cream-100 border border-gold-500/30 font-semibold text-xs sm:text-sm transition flex items-center gap-2">
+              <span>📜</span> Open Board via Link / Code
+            </button>
           </div>
         </div>
       </div>
 
-      <!-- Two-Column Action Cards: Join Existing vs Create New -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-
-        <!-- Join Existing Event (5 cols) -->
-        <div class="lg:col-span-5 bg-cream-50 text-evergreen-950 rounded-3xl p-6 sm:p-7 shadow-xl border border-cream-200 flex flex-col justify-between">
-          <div>
-            <div class="w-12 h-12 rounded-2xl bg-evergreen-900 text-gold-400 flex items-center justify-center text-2xl mb-4 shadow-md">
-              🎟️
-            </div>
-            <h3 class="font-serif text-2xl font-bold text-evergreen-900 mb-2">Join an Event</h3>
-            <p class="text-sm text-evergreen-800/80 mb-6">
-              Have an Event Code from your organizer? Enter it below to reveal your Secret Santa match and post anonymous tasks.
-            </p>
-
-            <form id="joinEventForm" class="space-y-4">
-              <div>
-                <label class="block text-xs font-bold uppercase tracking-wider text-evergreen-800 mb-1.5">
-                  6-Character Event Code
-                </label>
-                <input id="joinCodeInput" type="text" maxlength="8" required placeholder="e.g. XMAS26"
-                  class="w-full px-4 py-3 rounded-xl border-2 border-evergreen-800/20 bg-white text-evergreen-950 font-mono text-lg uppercase tracking-widest focus:outline-none focus:border-crimson-600" />
-              </div>
-              <button type="submit" id="joinSubmitBtn" class="w-full py-3.5 rounded-xl bg-evergreen-900 hover:bg-evergreen-800 text-cream-50 font-bold text-sm shadow-lg transition flex items-center justify-center gap-2">
-                <span>Enter Event Room</span>
-                <span>→</span>
-              </button>
-            </form>
+      <!-- STEP A: CREATE NEW EVENT FORM (Shown when no locked event is active) -->
+      <div id="createEventCard" class="bg-cream-50 text-evergreen-950 rounded-3xl p-6 sm:p-8 shadow-xl border border-cream-200">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-12 h-12 rounded-2xl bg-crimson-600 text-white flex items-center justify-center text-2xl shadow-md">
+            🎁
           </div>
-
-          <!-- Recent Events Saved in Session -->
-          <div id="recentEventsBox" class="hidden mt-6 pt-5 border-t border-cream-200">
-            <p class="text-xs font-bold uppercase tracking-wider text-evergreen-800/70 mb-2">Your Active Session Rooms</p>
-            <div id="recentEventsList" class="flex flex-wrap gap-2"></div>
+          <div>
+            <h3 class="font-serif text-2xl font-bold text-evergreen-900">1. Set Up Your Secret Santa Draw</h3>
+            <p class="text-xs text-evergreen-800/80">Add at least 3 participants. Once drawn, pairings lock permanently for this event.</p>
           </div>
         </div>
 
-        <!-- Create New Event (7 cols) -->
-        <div class="lg:col-span-7 bg-cream-50 text-evergreen-950 rounded-3xl p-6 sm:p-7 shadow-xl border border-cream-200">
-          <div class="flex items-center gap-3 mb-4">
-            <div class="w-12 h-12 rounded-2xl bg-crimson-600 text-white flex items-center justify-center text-2xl shadow-md">
-              🎁
+        <form id="createEventForm" class="space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-evergreen-800 mb-1.5">
+                Event Title *
+              </label>
+              <input id="eventNameInput" type="text" required placeholder="e.g. Family Christmas Exchange 2026"
+                class="w-full px-4 py-3 rounded-xl border border-evergreen-800/25 bg-white text-sm focus:outline-none focus:border-crimson-600" />
             </div>
             <div>
-              <h3 class="font-serif text-2xl font-bold text-evergreen-900">Host a New Secret Santa</h3>
-              <p class="text-xs text-evergreen-800/80">Set up your group and lock in a one-time random draw</p>
+              <label class="block text-xs font-bold uppercase tracking-wider text-evergreen-800 mb-1.5">
+                Gift Budget &amp; Exchange Date *
+              </label>
+              <input id="budgetInput" type="text" required placeholder="e.g. ₹1,000 max • Dec 25"
+                class="w-full px-4 py-3 rounded-xl border border-evergreen-800/25 bg-white text-sm focus:outline-none focus:border-crimson-600" />
             </div>
           </div>
 
-          <form id="createEventForm" class="space-y-4">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label class="block text-xs font-bold uppercase tracking-wider text-evergreen-800 mb-1">
-                  Event Name *
-                </label>
-                <input id="eventNameInput" type="text" required placeholder="e.g. Office Holiday Party 2026"
-                  class="w-full px-3.5 py-2.5 rounded-xl border border-evergreen-800/25 bg-white text-sm focus:outline-none focus:border-crimson-600" />
-              </div>
-              <div>
-                <label class="block text-xs font-bold uppercase tracking-wider text-evergreen-800 mb-1">
-                  Host Admin PIN (4 Digits) *
-                </label>
-                <input id="adminPinInput" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required placeholder="e.g. 1234"
-                  class="w-full px-3.5 py-2.5 rounded-xl border border-evergreen-800/25 bg-white text-sm font-mono tracking-widest focus:outline-none focus:border-crimson-600" />
-              </div>
+          <!-- Participant List Builder -->
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label class="block text-xs font-bold uppercase tracking-wider text-evergreen-800">
+                Participants (Minimum 3 Unique Names) *
+              </label>
+              <span id="participantCountBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-evergreen-900 text-gold-400">
+                0 added
+              </span>
+            </div>
+            <div class="flex gap-2 mb-3">
+              <input id="newParticipantInput" type="text" placeholder="Enter a participant's name & tap Add"
+                class="flex-1 px-4 py-3 rounded-xl border border-evergreen-800/25 bg-white text-sm focus:outline-none focus:border-crimson-600" />
+              <button type="button" id="addParticipantBtn" class="px-5 py-3 rounded-xl bg-evergreen-900 hover:bg-evergreen-800 text-cream-50 text-sm font-bold transition shrink-0">
+                + Add
+              </button>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label class="block text-xs font-bold uppercase tracking-wider text-evergreen-800 mb-1">
-                  Gift Budget *
-                </label>
-                <input id="budgetInput" type="text" required placeholder="e.g. ₹1,000 / $25 max"
-                  class="w-full px-3.5 py-2.5 rounded-xl border border-evergreen-800/25 bg-white text-sm focus:outline-none focus:border-crimson-600" />
-              </div>
-              <div>
-                <label class="block text-xs font-bold uppercase tracking-wider text-evergreen-800 mb-1">
-                  Exchange Date *
-                </label>
-                <input id="eventDateInput" type="date" required
-                  class="w-full px-3.5 py-2.5 rounded-xl border border-evergreen-800/25 bg-white text-sm focus:outline-none focus:border-crimson-600" />
-              </div>
+            <!-- Chips Container -->
+            <div id="participantChips" class="min-h-[68px] p-3.5 rounded-2xl bg-cream-100 border border-cream-200 flex flex-wrap gap-2 items-center">
+              <span class="text-xs text-evergreen-800/60 italic">No participants added yet. Add at least 3 names to run the 1-to-1 draw.</span>
             </div>
+          </div>
 
-            <!-- Participant List Builder -->
+          <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-cream-200">
+            <p class="text-xs text-evergreen-800/80">
+              🔒 <strong>1-Time Lock:</strong> Nobody gets their own name, and every person gets 1 unique match.
+            </p>
+            <button type="submit" id="runDrawSubmitBtn" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-crimson-600 hover:bg-crimson-700 text-white font-bold text-sm shadow-lg transition flex items-center justify-center gap-2">
+              <span>🎲 Draw Names &amp; Generate WhatsApp Links</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- STEP B: LOCKED ORGANIZER DASHBOARD (Shown after draw is completed) -->
+      <div id="organizerDashboardCard" class="hidden space-y-6">
+
+        <!-- Event Lock Banner -->
+        <div class="bg-cream-50 text-evergreen-950 rounded-3xl p-6 sm:p-7 shadow-xl border-2 border-gold-500">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-cream-200">
             <div>
-              <div class="flex items-center justify-between mb-1">
-                <label class="block text-xs font-bold uppercase tracking-wider text-evergreen-800">
-                  Participants (Minimum 3 Unique Names) *
-                </label>
-                <span id="participantCountBadge" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-evergreen-900/10 text-evergreen-900">
-                  0 added
+              <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                <span class="px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-emerald-600/15 text-emerald-800 border border-emerald-600/30">
+                  🔒 1-Time Draw Permanently Locked
+                </span>
+                <span id="syncStatusPill" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-evergreen-900 text-gold-400">
+                  ☁️ Cloud Board Active
                 </span>
               </div>
-              <div class="flex gap-2 mb-2.5">
-                <input id="newParticipantInput" type="text" placeholder="Type a participant's name & press Add"
-                  class="flex-1 px-3.5 py-2.5 rounded-xl border border-evergreen-800/25 bg-white text-sm focus:outline-none focus:border-crimson-600" />
-                <button type="button" id="addParticipantBtn" class="px-4 py-2.5 rounded-xl bg-evergreen-900 hover:bg-evergreen-800 text-cream-50 text-sm font-semibold transition">
-                  + Add
-                </button>
-              </div>
-
-              <!-- Chips Container -->
-              <div id="participantChips" class="min-h-[64px] p-3 rounded-xl bg-cream-100 border border-cream-200 flex flex-wrap gap-2 items-center">
-                <span class="text-xs text-evergreen-800/60 italic" id="emptyParticipantsHint">No participants added yet. Add at least 3 names.</span>
-              </div>
+              <h3 id="dashEventTitle" class="font-serif text-2xl sm:text-3xl font-bold text-evergreen-950">Event Name</h3>
+              <p class="text-xs sm:text-sm text-evergreen-800/80 mt-1">
+                Budget &amp; Date: <strong id="dashEventBudget" class="text-crimson-600">--</strong> • <strong id="dashParticipantCount">0</strong> Participants
+              </p>
             </div>
 
-            <button type="submit" id="createEventSubmitBtn" class="w-full py-3.5 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white font-bold text-sm shadow-lg transition flex items-center justify-center gap-2">
-              <span>🎄 Create Secret Santa Event</span>
-            </button>
-          </form>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button id="dashOpenBoardBtn" class="px-4 py-3 rounded-xl bg-evergreen-900 hover:bg-evergreen-800 text-gold-400 font-bold text-xs sm:text-sm shadow transition flex items-center gap-2">
+                <span>📜</span> Open Anonymous Task Board
+              </button>
+              <button id="resetNewEventBtn" class="px-3.5 py-3 rounded-xl bg-cream-200 hover:bg-crimson-600 hover:text-white text-evergreen-900 font-bold text-xs transition">
+                Start New Event
+              </button>
+            </div>
+          </div>
+
+          <!-- Group Task Board Share Bar -->
+          <div class="mt-5 p-4 rounded-2xl bg-cream-100 border border-cream-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-evergreen-900">📜 Group Anonymous Task &amp; Wishlist Board</p>
+              <p class="text-xs text-evergreen-800/80 mt-0.5">
+                Every participant's WhatsApp link automatically connects to this shared board—or share the board link directly:
+              </p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button id="shareBoardWhatsAppBtn" class="px-4 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-evergreen-950 font-extrabold text-xs shadow transition flex items-center gap-1.5">
+                <span>💬</span> Share Board on WhatsApp
+              </button>
+              <button id="copyBoardLinkBtn" class="px-3.5 py-2.5 rounded-xl bg-white hover:bg-cream-200 border border-evergreen-800/20 text-evergreen-950 font-bold text-xs transition">
+                Copy Link
+              </button>
+            </div>
+          </div>
+
+          <!-- Organizer Privacy Shield Notice -->
+          <div class="mt-6 mb-3 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h4 class="font-serif text-lg sm:text-xl font-bold text-evergreen-900">
+                2. Send Private Secret Santa Links
+              </h4>
+              <p class="text-xs text-evergreen-800/80">
+                Matches are encrypted inside each person's unique link and hidden from you so your own Secret Santa stays a surprise!
+              </p>
+            </div>
+            <span class="px-3 py-1 rounded-xl bg-evergreen-900/10 text-evergreen-900 text-xs font-bold">
+              🛡️ Organizer Spoiler Shield ON
+            </span>
+          </div>
+
+          <!-- Participant Share Cards List -->
+          <div id="participantLinksList" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 mt-4">
+            <!-- Populated dynamically -->
+          </div>
         </div>
 
       </div>
     </section>
 
     <!-- ========================================================= -->
-    <!-- VIEW 2: EVENT ROOM (TABS: MY DRAW / TASK BOARD / HOST)    -->
+    <!-- VIEW 2: PARTICIPANT PRIVATE REVEAL VIEW (#reveal=...)     -->
     <!-- ========================================================= -->
-    <section id="eventRoomView" class="hidden space-y-6">
+    <section id="privateRevealView" class="hidden space-y-6">
+      <div class="max-w-xl mx-auto space-y-5">
 
-      <!-- Event Summary Header Card -->
-      <div class="bg-gradient-to-r from-evergreen-800 to-evergreen-900 rounded-3xl p-5 sm:p-6 border border-gold-500/30 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <div class="flex flex-wrap items-center gap-2 mb-1.5">
-            <span id="roomStatusPill" class="px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-gold-500/20 text-gold-400 border border-gold-500/30">
-              Waiting for Draw
-            </span>
-            <span class="text-xs text-cream-200/80">• <span id="roomParticipantTotal">0</span> Participants</span>
-          </div>
-          <h2 id="roomEventTitle" class="font-serif text-2xl sm:text-3xl font-bold text-cream-50">Event Title</h2>
-          <div class="flex flex-wrap items-center gap-4 mt-2 text-xs sm:text-sm text-cream-200">
-            <span class="flex items-center gap-1.5">💰 Budget: <strong id="roomBudget" class="text-gold-400">--</strong></span>
-            <span class="flex items-center gap-1.5">📅 Date: <strong id="roomDate" class="text-cream-50">--</strong></span>
-          </div>
-        </div>
-
-        <!-- Quick Share Box -->
-        <div class="bg-evergreen-950/70 border border-gold-500/25 rounded-2xl p-3.5 flex items-center justify-between gap-4">
-          <div>
-            <p class="text-[10px] uppercase tracking-wider text-cream-200/70 font-semibold">Share Event Code</p>
-            <p id="roomCodeLarge" class="font-mono text-xl font-bold text-gold-400 tracking-widest">------</p>
-          </div>
-          <button id="shareInviteBtn" class="px-3.5 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-evergreen-950 font-bold text-xs shadow transition">
-            Copy Invite
-          </button>
-        </div>
-      </div>
-
-      <!-- Navigation Tabs -->
-      <div class="grid grid-cols-3 gap-2 bg-evergreen-950/80 p-1.5 rounded-2xl border border-gold-500/20">
-        <button data-tab="drawTab" class="room-tab-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 bg-crimson-600 text-white shadow">
-          <span>🎁</span>
-          <span>My Draw</span>
-        </button>
-        <button data-tab="boardTab" class="room-tab-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 text-cream-200 hover:bg-evergreen-800/60">
-          <span>📜</span>
-          <span>Anonymous Board</span>
-          <span id="boardCountBadge" class="px-1.5 py-0.5 text-[10px] rounded-full bg-gold-500 text-evergreen-950 font-extrabold">0</span>
-        </button>
-        <button data-tab="hostTab" class="room-tab-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 text-cream-200 hover:bg-evergreen-800/60">
-          <span>⚙️</span>
-          <span>Host &amp; Rules</span>
-        </button>
-      </div>
-
-      <!-- ======================================================= -->
-      <!-- TAB 1: MY SECRET SANTA DRAW & REVEAL                    -->
-      <!-- ======================================================= -->
-      <div id="drawTab" class="room-tab-panel space-y-6">
-
-        <!-- Case A: Draw has NOT happened yet -->
-        <div id="preDrawNotice" class="hidden bg-cream-50 text-evergreen-950 rounded-3xl p-6 sm:p-8 text-center border-2 border-gold-500/50 shadow-xl">
-          <div class="w-16 h-16 rounded-2xl bg-gold-500/20 text-3xl flex items-center justify-center mx-auto mb-4">
-            ⏳
-          </div>
-          <h3 class="font-serif text-2xl font-bold text-evergreen-900 mb-2">Names Haven't Been Drawn Yet!</h3>
-          <p class="text-sm text-evergreen-800/80 max-w-md mx-auto mb-6">
-            The organizer hasn't triggered the one-time Secret Santa draw yet. Once drawn, you'll be able to claim your name with a private 4-digit PIN and reveal your match!
+        <!-- Event Context Header -->
+        <div class="bg-evergreen-800/90 border border-gold-500/30 rounded-3xl p-5 text-center shadow-xl">
+          <span class="inline-block px-3 py-1 rounded-full bg-gold-500/20 text-gold-400 text-xs font-bold uppercase tracking-wider mb-2">
+            🎄 Official Secret Santa Dispatch
+          </span>
+          <h2 id="revealEventTitle" class="font-serif text-2xl sm:text-3xl font-bold text-cream-50">Event Name</h2>
+          <p class="text-xs sm:text-sm text-cream-200 mt-1">
+            Budget &amp; Date: <strong id="revealEventBudget" class="text-gold-400">--</strong>
           </p>
-          <div class="bg-cream-100 rounded-2xl p-4 max-w-lg mx-auto mb-6">
-            <p class="text-xs font-bold uppercase tracking-wider text-evergreen-800 mb-2">Registered Participants</p>
-            <div id="preDrawParticipantsList" class="flex flex-wrap justify-center gap-2"></div>
-          </div>
-          <button id="goToHostFromDrawBtn" class="px-5 py-2.5 rounded-xl bg-evergreen-900 hover:bg-evergreen-800 text-cream-50 text-sm font-semibold transition">
-            Are you the Host? Go to Draw Controls →
-          </button>
         </div>
 
-        <!-- Case B: Draw IS Complete -> Step 1: Select & Unlock Identity -->
-        <div id="identitySelectorCard" class="hidden bg-cream-50 text-evergreen-950 rounded-3xl p-6 sm:p-8 shadow-xl border border-cream-200">
-          <div class="max-w-xl mx-auto">
-            <div class="text-center mb-6">
-              <span class="inline-block px-3 py-1 rounded-full bg-crimson-600/10 text-crimson-600 text-xs font-bold uppercase tracking-wider mb-2">
-                🔒 Private Match Lookup
-              </span>
-              <h3 class="font-serif text-2xl sm:text-3xl font-bold text-evergreen-900">Who Are You?</h3>
-              <p class="text-sm text-evergreen-800/80 mt-1">
-                Select your name below. Set a personal 4-digit PIN to lock your envelope so no one else can peek!
-              </p>
-            </div>
-
-            <!-- Participant Selection Grid -->
-            <div id="claimParticipantGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6"></div>
-
-            <!-- PIN Entry / Setup Panel (Appears when a name is clicked) -->
-            <div id="pinActionBox" class="hidden bg-cream-100 border-2 border-evergreen-900/15 rounded-2xl p-5 space-y-4">
-              <div class="flex items-center justify-between">
-                <div>
-                  <p class="text-xs font-semibold text-evergreen-800/70">Selected Participant</p>
-                  <p id="selectedParticipantLabel" class="font-serif text-xl font-bold text-evergreen-950">--</p>
-                </div>
-                <span id="pinStatusTag" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-gold-500/25 text-evergreen-900">
-                  Unclaimed
-                </span>
-              </div>
-
-              <p id="pinHelperText" class="text-xs text-evergreen-800 leading-relaxed">
-                Create a 4-digit PIN so only you can view who you drew.
-              </p>
-
-              <form id="unlockMatchForm" class="flex flex-col sm:flex-row gap-3">
-                <input id="participantPinInput" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required
-                  placeholder="4-Digit PIN"
-                  class="flex-1 px-4 py-3 rounded-xl border-2 border-evergreen-800/25 bg-white font-mono text-center text-lg tracking-widest focus:outline-none focus:border-crimson-600" />
-                <button type="submit" id="unlockMatchBtn" class="px-6 py-3 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white font-bold text-sm shadow-md transition">
-                  Open My Envelope ✉️
-                </button>
-              </form>
-            </div>
+        <!-- Optional Local Device PIN Lock Screen (If user set a PIN on this phone) -->
+        <div id="revealPinGateCard" class="hidden bg-cream-50 text-evergreen-950 rounded-3xl p-7 shadow-2xl border-2 border-gold-500 text-center space-y-4">
+          <div class="w-14 h-14 rounded-2xl bg-crimson-600 text-white text-2xl flex items-center justify-center mx-auto shadow-md">
+            🔐
           </div>
-        </div>
-
-        <!-- Case C: Unlocked Envelope & Reveal Card -->
-        <div id="revealEnvelopeSection" class="hidden space-y-5">
-          <div class="flex items-center justify-between bg-evergreen-800/80 border border-gold-500/30 rounded-2xl px-4 py-3">
-            <div class="flex items-center gap-2.5">
-              <span class="text-lg">🎅</span>
-              <span class="text-sm text-cream-100">Viewing as <strong id="activeUserDisplayName" class="text-gold-400">--</strong></span>
-            </div>
-            <button id="switchPersonBtn" class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-evergreen-950 hover:bg-evergreen-700 text-cream-200 border border-gold-500/20 transition">
-              Lock / Switch Person
+          <h3 class="font-serif text-2xl font-bold text-evergreen-900">Envelope Locked</h3>
+          <p class="text-xs sm:text-sm text-evergreen-800/80">
+            Enter your personal 4-digit PIN to unlock <strong id="pinGateGiverName">--</strong>'s Secret Santa match.
+          </p>
+          <form id="unlockDevicePinForm" class="flex flex-col sm:flex-row gap-2.5 max-w-xs mx-auto">
+            <input id="devicePinEntryInput" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required placeholder="4-Digit PIN"
+              class="flex-1 px-4 py-3 rounded-xl border-2 border-evergreen-800/25 bg-white font-mono text-center text-lg tracking-widest focus:outline-none focus:border-crimson-600" />
+            <button type="submit" class="px-5 py-3 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white font-bold text-sm shadow transition">
+              Unlock
             </button>
-          </div>
-
-          <!-- 3D Interactive Reveal Card -->
-          <div class="max-w-lg mx-auto perspective-1000">
-            <div id="revealCardInner" class="relative w-full min-h-[320px] transform-style-3d cursor-pointer">
-              
-              <!-- FRONT OF ENVELOPE (Sealed) -->
-              <div id="envelopeFront" class="backface-hidden bg-gradient-to-br from-crimson-600 via-crimson-700 to-evergreen-950 rounded-3xl p-8 border-2 border-gold-400 shadow-2xl flex flex-col items-center justify-center text-center min-h-[320px]">
-                <div class="w-20 h-20 rounded-full bg-gold-500 text-evergreen-950 flex items-center justify-center text-4xl shadow-xl border-4 border-cream-50 mb-4 animate-bounce">
-                  🎁
-                </div>
-                <p class="text-xs font-bold uppercase tracking-widest text-gold-400 mb-1">Official North Pole Dispatch</p>
-                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-cream-50 mb-3">
-                  Your Secret Santa Match is Ready!
-                </h3>
-                <p class="text-xs text-cream-100/80 max-w-xs mb-6">
-                  Make sure nobody is looking over your shoulder, then tap below to break the wax seal.
-                </p>
-                <button type="button" id="flipEnvelopeBtn" class="px-6 py-3 rounded-xl bg-cream-50 text-crimson-700 font-extrabold text-sm shadow-lg hover:bg-gold-400 hover:text-evergreen-950 transition">
-                  ✨ Tap to Reveal My Match
-                </button>
-              </div>
-
-              <!-- BACK OF ENVELOPE (Revealed Match) -->
-              <div id="envelopeBack" class="backface-hidden rotate-y-180 absolute inset-0 bg-cream-50 text-evergreen-950 rounded-3xl p-7 sm:p-8 border-4 border-gold-500 shadow-2xl flex flex-col items-center justify-between text-center min-h-[320px]">
-                <div class="w-full flex items-center justify-between text-xs font-bold text-evergreen-800/70">
-                  <span>🎄 SECRET SANTA MATCH</span>
-                  <button type="button" id="hideMatchBtn" class="text-crimson-600 hover:underline">Hide Again 🙈</button>
-                </div>
-
-                <div class="my-4">
-                  <p class="text-xs uppercase tracking-widest font-bold text-evergreen-800/70 mb-1">
-                    You are buying a gift for:
-                  </p>
-                  <div class="px-6 py-4 rounded-2xl bg-gradient-to-r from-evergreen-900 to-evergreen-800 text-cream-50 border-2 border-gold-400 shadow-inner my-2">
-                    <p id="assignedRecipientName" class="font-serif text-3xl sm:text-4xl font-bold text-gold-400 tracking-tight">
-                      --
-                    </p>
-                  </div>
-                  <p class="text-xs text-evergreen-800/80 mt-2">
-                    Remember: 1-to-1 guaranteed. Keep it a secret until <strong id="revealCardDate">--</strong>!
-                  </p>
-                </div>
-
-                <div class="w-full pt-3 border-t border-cream-200 flex items-center justify-between text-xs text-evergreen-900 font-semibold">
-                  <span>Budget: <span id="revealCardBudget" class="text-crimson-600">--</span></span>
-                  <button type="button" id="jumpToBoardBtn" class="text-evergreen-800 hover:text-crimson-600 underline">
-                    Check Anonymous Board →
-                  </button>
-                </div>
-              </div>
-
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- ======================================================= -->
-      <!-- TAB 2: ANONYMOUS TASK, CLUE & WISHLIST BOARD            -->
-      <!-- ======================================================= -->
-      <div id="boardTab" class="room-tab-panel hidden space-y-6">
-
-        <!-- Post New Anonymous Task / Clue Form -->
-        <div class="bg-cream-50 text-evergreen-950 rounded-3xl p-5 sm:p-6 shadow-xl border border-cream-200">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-            <div>
-              <h3 class="font-serif text-xl sm:text-2xl font-bold text-evergreen-900">Post Anonymously to the Group</h3>
-              <p class="text-xs text-evergreen-800/80">
-                Drop a fun Secret Santa challenge, leave a sneaky clue for your recipient, or post your gift wishlist—100% anonymously!
-              </p>
-            </div>
-            <span class="px-3 py-1 rounded-full bg-evergreen-900 text-gold-400 text-xs font-semibold flex items-center gap-1.5">
-              <span>🎭</span> Alias: <span id="userAnonAlias">Mystery Elf</span>
-            </span>
-          </div>
-
-          <form id="createPostForm" class="space-y-3">
-            <div class="flex flex-wrap gap-2">
-              <label class="cursor-pointer">
-                <input type="radio" name="postCategory" value="task" checked class="peer sr-only" />
-                <span class="inline-block px-3.5 py-1.5 rounded-xl text-xs font-bold border border-evergreen-800/20 bg-cream-100 text-evergreen-900 peer-checked:bg-crimson-600 peer-checked:text-white peer-checked:border-crimson-600 transition">
-                  🎯 Secret Task / Dare
-                </span>
-              </label>
-              <label class="cursor-pointer">
-                <input type="radio" name="postCategory" value="wish" class="peer sr-only" />
-                <span class="inline-block px-3.5 py-1.5 rounded-xl text-xs font-bold border border-evergreen-800/20 bg-cream-100 text-evergreen-900 peer-checked:bg-evergreen-900 peer-checked:text-gold-400 peer-checked:border-evergreen-900 transition">
-                  🎁 Gift Hint / Wishlist
-                </span>
-              </label>
-              <label class="cursor-pointer">
-                <input type="radio" name="postCategory" value="clue" class="peer sr-only" />
-                <span class="inline-block px-3.5 py-1.5 rounded-xl text-xs font-bold border border-evergreen-800/20 bg-cream-100 text-evergreen-900 peer-checked:bg-gold-500 peer-checked:text-evergreen-950 peer-checked:border-gold-500 transition">
-                  🕵️ Santa Clue / Teaser
-                </span>
-              </label>
-            </div>
-
-            <textarea id="anonPostInput" rows="2" required maxlength="280"
-              placeholder="e.g. 'Task for my recipient: Wear something red to tomorrow's standup!' or 'Hint: I love dark chocolate and cozy socks!'"
-              class="w-full px-4 py-3 rounded-2xl border border-evergreen-800/25 bg-white text-sm text-evergreen-950 focus:outline-none focus:border-crimson-600 resize-none"></textarea>
-
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] text-evergreen-800/60">Your real name is never attached to posts.</span>
-              <button type="submit" id="submitPostBtn" class="px-5 py-2.5 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white font-bold text-xs sm:text-sm shadow transition flex items-center gap-1.5">
-                <span>Post Anonymously</span>
-                <span>🚀</span>
-              </button>
-            </div>
           </form>
         </div>
 
-        <!-- Filter Pills -->
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div class="flex flex-wrap gap-2">
-            <button data-filter="all" class="board-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-gold-500 text-evergreen-950 shadow">
-              All Posts
-            </button>
-            <button data-filter="task" class="board-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-evergreen-800 text-cream-100 hover:bg-evergreen-700">
-              🎯 Tasks &amp; Dares
-            </button>
-            <button data-filter="wish" class="board-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-evergreen-800 text-cream-100 hover:bg-evergreen-700">
-              🎁 Gift Hints
-            </button>
-            <button data-filter="clue" class="board-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-evergreen-800 text-cream-100 hover:bg-evergreen-700">
-              🕵️ Santa Clues
-            </button>
+        <!-- 3D Interactive Envelope Flip Card -->
+        <div id="revealCardContainer" class="perspective-1000">
+          <div id="revealCardInner" class="relative w-full min-h-[340px] transform-style-3d">
+
+            <!-- FRONT OF ENVELOPE (Sealed) -->
+            <div class="backface-hidden bg-gradient-to-br from-crimson-600 via-crimson-700 to-evergreen-950 rounded-3xl p-7 sm:p-8 border-2 border-gold-400 shadow-2xl flex flex-col items-center justify-center text-center min-h-[340px]">
+              <div class="w-20 h-20 rounded-full bg-gold-500 text-evergreen-950 flex items-center justify-center text-4xl shadow-xl border-4 border-cream-50 mb-4 animate-bounce">
+                🎁
+              </div>
+              <p class="text-xs font-bold uppercase tracking-widest text-gold-400 mb-1">
+                Private Envelope For
+              </p>
+              <h3 id="revealGiverNameFront" class="font-serif text-3xl sm:text-4xl font-bold text-cream-50 mb-3">
+                Participant
+              </h3>
+              <p class="text-xs text-cream-100/85 max-w-xs mb-6">
+                Make sure nobody is peeking at your screen, then tap below to reveal your unique 1-to-1 Secret Santa recipient!
+              </p>
+              <button type="button" id="flipEnvelopeBtn" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-cream-50 text-crimson-700 font-extrabold text-sm shadow-xl hover:bg-gold-400 hover:text-evergreen-950 transition">
+                ✨ Tap to Reveal My Match
+              </button>
+            </div>
+
+            <!-- BACK OF ENVELOPE (Revealed Match) -->
+            <div class="backface-hidden rotate-y-180 absolute inset-0 bg-cream-50 text-evergreen-950 rounded-3xl p-6 sm:p-8 border-4 border-gold-500 shadow-2xl flex flex-col items-center justify-between text-center min-h-[340px]">
+              <div class="w-full flex items-center justify-between text-xs font-bold text-evergreen-800/70">
+                <span>🎅 SECRET SANTA MATCH</span>
+                <button type="button" id="hideMatchBtn" class="text-crimson-600 hover:underline">Hide Again 🙈</button>
+              </div>
+
+              <div class="my-3 w-full">
+                <p class="text-xs uppercase tracking-widest font-bold text-evergreen-800/70 mb-1">
+                  Hello <span id="revealGiverNameBack" class="text-evergreen-950">--</span>, you are gifting:
+                </p>
+                <div class="px-6 py-4 rounded-2xl bg-gradient-to-r from-evergreen-900 to-evergreen-800 text-cream-50 border-2 border-gold-400 shadow-inner my-2">
+                  <p id="assignedRecipientName" class="font-serif text-3xl sm:text-4xl font-bold text-gold-400 tracking-tight">
+                    --
+                  </p>
+                </div>
+                <p class="text-xs text-evergreen-800/80 mt-2">
+                  1-to-1 guaranteed match. Keep it secret until the gift exchange!
+                </p>
+              </div>
+
+              <div class="w-full pt-3 border-t border-cream-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <button type="button" id="setDevicePinBtn" class="px-3 py-1.5 rounded-xl bg-cream-200 hover:bg-cream-100 text-evergreen-950 font-bold transition">
+                  🔐 Set Screen Lock PIN
+                </button>
+                <button type="button" id="goToBoardFromRevealBtn" class="px-4 py-2 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white font-bold shadow transition">
+                  Open Anonymous Board →
+                </button>
+              </div>
+            </div>
+
           </div>
-          <span class="text-xs text-cream-200/70">Live updates for everyone in this room</span>
         </div>
 
-        <!-- Posts Feed -->
-        <div id="anonymousPostsFeed" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <!-- Populated dynamically -->
-        </div>
-
-        <div id="emptyBoardState" class="hidden bg-evergreen-800/50 border border-gold-500/20 rounded-3xl p-8 text-center">
-          <p class="text-3xl mb-2">📭</p>
-          <p class="font-serif text-lg font-bold text-cream-50">No Anonymous Posts Yet</p>
-          <p class="text-xs text-cream-200/80 mt-1">Be the first elf to drop a fun task or gift hint above!</p>
+        <!-- Direct Callout to Anonymous Task & Wishlist Board -->
+        <div class="bg-cream-50 text-evergreen-950 rounded-3xl p-5 shadow-xl border border-cream-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="text-center sm:text-left">
+            <h4 class="font-serif text-lg font-bold text-evergreen-900">📜 Group Anonymous Task &amp; Wishlist Board</h4>
+            <p class="text-xs text-evergreen-800/80">
+              Post secret dares for your recipient or drop your own gift hints anonymously!
+            </p>
+          </div>
+          <button id="revealBottomBoardBtn" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-evergreen-900 hover:bg-evergreen-800 text-gold-400 font-bold text-xs sm:text-sm shadow transition shrink-0">
+            Join Anonymous Board →
+          </button>
         </div>
 
       </div>
+    </section>
 
-      <!-- ======================================================= -->
-      <!-- TAB 3: HOST CONTROLS & DRAW GUARANTEES                  -->
-      <!-- ======================================================= -->
-      <div id="hostTab" class="room-tab-panel hidden space-y-6">
+    <!-- ========================================================= -->
+    <!-- VIEW 3: LIVE ANONYMOUS TASK & WISHLIST BOARD              -->
+    <!-- ========================================================= -->
+    <section id="boardView" class="hidden space-y-6">
 
-        <!-- One-Time Draw Control Card -->
-        <div class="bg-cream-50 text-evergreen-950 rounded-3xl p-6 sm:p-8 shadow-xl border border-cream-200">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-cream-200">
-            <div>
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-evergreen-900 text-gold-400 uppercase tracking-wider">
-                Organizer Controls
-              </span>
-              <h3 class="font-serif text-2xl font-bold text-evergreen-900 mt-2">One-Time Name Draw Engine</h3>
-              <p class="text-sm text-evergreen-800/80 mt-1">
-                Generates a single, permanent 1-to-1 Secret Santa assignment cycle.
-              </p>
-            </div>
-
-            <div id="hostDrawActionWrapper">
-              <button id="triggerDrawBtn" class="px-6 py-3.5 rounded-2xl bg-crimson-600 hover:bg-crimson-700 text-white font-bold text-sm shadow-lg transition flex items-center gap-2">
-                <span>🎲</span>
-                <span>Run 1-Time Name Draw</span>
-              </button>
-            </div>
+      <!-- Board Header Card -->
+      <div class="bg-gradient-to-r from-evergreen-800 to-evergreen-900 rounded-3xl p-5 sm:p-6 border border-gold-500/30 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1.5">
+            <span id="boardSyncBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+              🟢 Live Multi-Phone Sync
+            </span>
+            <span class="text-xs text-cream-200/80">• Auto-refreshes every 12s</span>
           </div>
+          <h2 id="boardEventTitle" class="font-serif text-2xl sm:text-3xl font-bold text-cream-50">Anonymous Holiday Board</h2>
+          <p class="text-xs text-cream-200/85 mt-1">
+            Everything posted here is 100% anonymous. Share secret tasks, gift hints, and Santa clues!
+          </p>
+        </div>
 
-          <!-- Strict Mathematical Guarantees Checklist -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 my-6">
-            <div class="p-4 rounded-2xl bg-cream-100 border border-cream-200">
-              <p class="text-lg mb-1">🚫🪞</p>
-              <h4 class="font-bold text-sm text-evergreen-950">No Self-Drawing</h4>
-              <p class="text-xs text-evergreen-800/80 mt-1">Strict derangement guarantees nobody ever draws their own name.</p>
-            </div>
-            <div class="p-4 rounded-2xl bg-cream-100 border border-cream-200">
-              <p class="text-lg mb-1">🎯1️⃣</p>
-              <h4 class="font-bold text-sm text-evergreen-950">Strict 1-to-1 Pairing</h4>
-              <p class="text-xs text-evergreen-800/80 mt-1">Every participant gets 1 unique name; no person is assigned to multiple Santas.</p>
-            </div>
-            <div class="p-4 rounded-2xl bg-cream-100 border border-cream-200">
-              <p class="text-lg mb-1">🔒⚡</p>
-              <h4 class="font-bold text-sm text-evergreen-950">1-Time Event Lock</h4>
-              <p class="text-xs text-evergreen-800/80 mt-1">Once drawn, assignments are locked permanently in the cloud so draws can't be re-rolled.</p>
-            </div>
-          </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="backToRevealBtn" class="hidden px-4 py-2.5 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white font-bold text-xs shadow transition">
+            🎁 My Secret Match
+          </button>
+          <button id="refreshBoardBtn" class="px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-evergreen-950 font-bold text-xs shadow transition flex items-center gap-1.5">
+            <span id="refreshSpinner">🔄</span>
+            <span>Refresh Board</span>
+          </button>
+        </div>
+      </div>
 
-          <!-- Participant Status Tracker (Shows who has claimed their envelope without revealing matches!) -->
+      <!-- Post New Anonymous Task / Clue / Wishlist -->
+      <div class="bg-cream-50 text-evergreen-950 rounded-3xl p-5 sm:p-6 shadow-xl border border-cream-200">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div>
-            <div class="flex items-center justify-between mb-3">
-              <h4 class="text-xs font-bold uppercase tracking-wider text-evergreen-800">
-                Participant Claim Status (Matches Hidden)
-              </h4>
-              <span id="claimedProgressText" class="text-xs font-bold text-crimson-600">0 / 0 Claimed</span>
-            </div>
-            <div id="hostParticipantStatusList" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5"></div>
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-evergreen-900">Post Anonymously</h3>
+            <p class="text-xs text-evergreen-800/80">Your real name is never saved or shown.</p>
           </div>
-
-          <!-- Add Late Participant (Only available BEFORE draw is locked) -->
-          <div id="addLateParticipantBox" class="mt-6 pt-6 border-t border-cream-200">
-            <h4 class="text-xs font-bold uppercase tracking-wider text-evergreen-800 mb-2">
-              Add Another Participant (Before Draw)
-            </h4>
-            <form id="lateParticipantForm" class="flex gap-2 max-w-md">
-              <input id="lateParticipantInput" type="text" placeholder="Enter name..." required
-                class="flex-1 px-3.5 py-2 rounded-xl border border-evergreen-800/25 bg-white text-sm focus:outline-none focus:border-crimson-600" />
-              <button type="submit" class="px-4 py-2 rounded-xl bg-evergreen-900 hover:bg-evergreen-800 text-cream-50 text-xs font-bold transition">
-                + Add (Host PIN)
-              </button>
-            </form>
+          <div class="flex items-center gap-1.5 bg-evergreen-900 text-gold-400 px-3 py-1.5 rounded-xl text-xs font-bold">
+            <span>🎭</span>
+            <span id="userAnonAlias">Jingle Elf #17</span>
+            <button type="button" id="rerollAliasBtn" title="New Random Alias" class="ml-1 text-cream-200 hover:text-white underline text-[11px]">
+              Shuffle
+            </button>
           </div>
         </div>
 
+        <form id="createPostForm" class="space-y-3.5">
+          <div class="flex flex-wrap gap-2">
+            <label class="cursor-pointer">
+              <input type="radio" name="postCategory" value="task" checked class="peer sr-only" />
+              <span class="inline-block px-3.5 py-2 rounded-xl text-xs font-bold border border-evergreen-800/20 bg-cream-100 text-evergreen-900 peer-checked:bg-crimson-600 peer-checked:text-white peer-checked:border-crimson-600 transition">
+                🎯 Secret Task / Dare
+              </span>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="postCategory" value="wish" class="peer sr-only" />
+              <span class="inline-block px-3.5 py-2 rounded-xl text-xs font-bold border border-evergreen-800/20 bg-cream-100 text-evergreen-900 peer-checked:bg-evergreen-900 peer-checked:text-gold-400 peer-checked:border-evergreen-900 transition">
+                🎁 Gift Wishlist / Hint
+              </span>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="postCategory" value="clue" class="peer sr-only" />
+              <span class="inline-block px-3.5 py-2 rounded-xl text-xs font-bold border border-evergreen-800/20 bg-cream-100 text-evergreen-900 peer-checked:bg-gold-500 peer-checked:text-evergreen-950 peer-checked:border-gold-500 transition">
+                🕵️ Santa Clue
+              </span>
+            </label>
+          </div>
+
+          <textarea id="anonPostInput" rows="2" required maxlength="280"
+            placeholder="e.g. 'Task for my recipient: Wear green or red tomorrow!' or 'Wishlist: I love dark chocolate, books, or coffee mugs!'"
+            class="w-full px-4 py-3 rounded-2xl border border-evergreen-800/25 bg-white text-sm text-evergreen-950 focus:outline-none focus:border-crimson-600 resize-none"></textarea>
+
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <button type="button" id="shareBoardFromViewBtn" class="text-xs font-bold text-evergreen-800 hover:text-crimson-600 underline">
+              💬 Share Board Link on WhatsApp
+            </button>
+            <button type="submit" id="submitPostBtn" class="px-6 py-3 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white font-bold text-xs sm:text-sm shadow transition flex items-center gap-1.5">
+              <span>Post Anonymously</span>
+              <span>🚀</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Filter Pills -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap gap-2">
+          <button data-filter="all" class="board-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-gold-500 text-evergreen-950 shadow">
+            All Posts (<span id="boardTotalCount">0</span>)
+          </button>
+          <button data-filter="task" class="board-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-evergreen-800 text-cream-100 hover:bg-evergreen-700">
+            🎯 Tasks &amp; Dares
+          </button>
+          <button data-filter="wish" class="board-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-evergreen-800 text-cream-100 hover:bg-evergreen-700">
+            🎁 Gift Wishlists
+          </button>
+          <button data-filter="clue" class="board-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-evergreen-800 text-cream-100 hover:bg-evergreen-700">
+            🕵️ Santa Clues
+          </button>
+        </div>
+      </div>
+
+      <!-- Posts Feed -->
+      <div id="anonymousPostsFeed" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+      <!-- Empty State -->
+      <div id="emptyBoardState" class="hidden bg-evergreen-800/50 border border-gold-500/20 rounded-3xl p-8 text-center">
+        <p class="text-3xl mb-2">📭</p>
+        <p class="font-serif text-lg font-bold text-cream-50">No Anonymous Posts Yet</p>
+        <p class="text-xs text-cream-200/80 mt-1">Drop a fun Secret Santa dare or gift hint above to kick things off!</p>
       </div>
 
     </section>
@@ -664,1136 +552,1029 @@
 
   <!-- Footer -->
   <footer class="border-t border-gold-500/15 py-5 text-center text-xs text-cream-200/60 relative z-10">
-    <p>North Pole Exchange • Fair 1-to-1 Secret Santa &amp; Anonymous Task Board</p>
+    <p>North Pole Exchange • Zero-Backend 1-to-1 Secret Santa &amp; Anonymous Task Board</p>
   </footer>
 
   <!-- ========================================================= -->
-  <!-- FIREBASE & APPLICATION LOGIC                              -->
+  <!-- ZERO-BACKEND ENCRYPTION, DERANGEMENT & JSONSTORAGE LOGIC  -->
   <!-- ========================================================= -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, getDoc, setDoc, updateDoc, addDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+  <script>
+    (function () {
+      const STORAGE_EVENT_KEY = 'north_pole_locked_event_v1';
+      const STORAGE_PIN_PREFIX = 'north_pole_pin_v1_';
+      const STORAGE_BOARD_FALLBACK_PREFIX = 'north_pole_board_local_';
+      const XOR_SECRET = 'NorthPole2026SecretSantaKey!';
+      const JSONSTORAGE_API = 'https://api.jsonstorage.net/v1/json';
 
-    // --- 1. FIREBASE INITIALIZATION ---
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-secret-santa-app';
-    const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
-
-    let app, auth, db;
-    let currentUser = null;
-
-    if (firebaseConfig) {
-      app = initializeApp(firebaseConfig);
-      auth = getAuth(app);
-      db = getFirestore(app);
-    } else {
-      console.error("Firebase config missing.");
-    }
-
-    // --- 2. APPLICATION STATE ---
-    const state = {
-      draftParticipants: [],
-      currentEventId: null,
-      currentEventData: null,
-      posts: [],
-      postFilter: 'all',
-      unsubscribeEvent: null,
-      unsubscribePosts: null,
-      unlockedParticipant: null, // Name of participant unlocked in this session
-      selectedParticipantForPin: null,
-      isEnvelopeFlipped: false,
-      sessionEvents: [], // Track event codes visited during this session
-      anonAlias: generateFestiveAlias()
-    };
-
-    // --- 3. UTILITY FUNCTIONS ---
-    function generateFestiveAlias() {
-      const adjectives = ["Sneaky", "Jolly", "Frosty", "Twinkling", "Cozy", "Velvet", "Sparkling", "Crimson", "Peppermint", "Midnight"];
-      const nouns = ["Elf", "Reindeer", "Snowman", "Nutcracker", "Gingerbread", "Sugarplum", "Polar Bear", "Sleigh Bell", "Icicle", "Tinsel"];
-      const adj = adjectives[Math.floor(Math.random() * adjectives.length)];
-      const noun = nouns[Math.floor(Math.random() * nouns.length)];
-      const num = Math.floor(10 + Math.random() * 89);
-      return `${adj} ${noun} #${num}`;
-    }
-
-    function generateEventCode() {
-      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-      let code = "";
-      for (let i = 0; i < 6; i++) {
-        code += chars.charAt(Math.floor(Math.random() * chars.length));
-      }
-      return code;
-    }
-
-    // Strict Derangement Algorithm (Sattolo's / Validated Fisher-Yates)
-    // Guarantees:
-    // 1. No person gets their own name (giver !== receiver)
-    // 2. Every person gives to exactly 1 unique person
-    // 3. Every person receives from exactly 1 unique person
-    function generateStrictDerangement(names) {
-      if (!Array.isArray(names) || names.length < 3) {
-        throw new Error("At least 3 unique participants are required.");
-      }
-      const n = names.length;
-      let receivers = [...names];
-      let isValid = false;
-      let attempts = 0;
-
-      while (!isValid && attempts < 500) {
-        attempts++;
-        // Fisher-Yates Shuffle
-        for (let i = n - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [receivers[i], receivers[j]] = [receivers[j], receivers[i]];
-        }
-        // Check zero fixed points
-        isValid = true;
-        for (let i = 0; i < n; i++) {
-          if (names[i] === receivers[i]) {
-            isValid = false;
-            break;
-          }
-        }
-      }
-
-      // Fallback cyclic shift if random shuffle ever hit max attempts (mathematically impossible for n>=3, but safe)
-      if (!isValid) {
-        receivers = names.map((_, idx) => names[(idx + 1) % n]);
-      }
-
-      const assignments = {};
-      for (let i = 0; i < n; i++) {
-        assignments[names[i]] = receivers[i];
-      }
-      return assignments;
-    }
-
-    function escapeHTML(str) {
-      const div = document.createElement('div');
-      div.textContent = str;
-      return div.innerHTML;
-    }
-
-    function showToast(message, type = 'info') {
-      const container = document.getElementById('toastContainer');
-      const toast = document.createElement('div');
-      const colors = {
-        success: 'bg-evergreen-900 border-gold-400 text-cream-50',
-        error: 'bg-crimson-700 border-cream-50 text-white',
-        info: 'bg-cream-50 border-evergreen-900 text-evergreen-950'
+      const state = {
+        draftParticipants: [],
+        lockedEvent: null,        // Saved organizer event { title, budget, participants, assignments, boardId, isCloudBoard, createdAt }
+        activeReveal: null,       // Decoded payload from #reveal=... { t, b, g, r, bid }
+        boardId: null,
+        boardTitle: 'Secret Santa Board',
+        isCloudBoard: false,
+        posts: [],
+        postFilter: 'all',
+        anonAlias: generateFestiveAlias(),
+        pollTimer: null
       };
-      const icons = { success: '🎄', error: '⚠️', info: '✨' };
 
-      toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl border-2 shadow-xl text-xs sm:text-sm font-semibold transform transition-all duration-300 translate-y-0 ${colors[type] || colors.info}`;
-      toast.innerHTML = `<span class="text-base">${icons[type] || '✨'}</span><span class="flex-1">${escapeHTML(message)}</span>`;
-      container.appendChild(toast);
-
-      setTimeout(() => {
-        toast.style.opacity = '0';
-        toast.style.transform = 'translateY(-10px)';
-        setTimeout(() => toast.remove(), 300);
-      }, 3800);
-    }
-
-    // Custom Modal Helper (Replaces window.confirm / window.prompt)
-    function openModal({ icon = '🎄', title, message, requireInput = false, inputPlaceholder = 'Enter 4-digit PIN', confirmText = 'Confirm' }) {
-      return new Promise((resolve) => {
-        const modal = document.getElementById('customModal');
-        const inputWrap = document.getElementById('modalInputWrapper');
-        const inputEl = document.getElementById('modalInput');
-        const confirmBtn = document.getElementById('modalConfirmBtn');
-        const cancelBtn = document.getElementById('modalCancelBtn');
-
-        document.getElementById('modalIcon').textContent = icon;
-        document.getElementById('modalTitle').textContent = title;
-        document.getElementById('modalMessage').textContent = message;
-        confirmBtn.textContent = confirmText;
-
-        if (requireInput) {
-          inputWrap.classList.remove('hidden');
-          inputEl.value = '';
-          inputEl.placeholder = inputPlaceholder;
-        } else {
-          inputWrap.classList.add('hidden');
+      // --- 1. CRYPTO / URL PAYLOAD ENCODING (XOR + UTF-8 Safe Base64URL) ---
+      function encodePayload(obj) {
+        const jsonStr = JSON.stringify(obj);
+        const bytes = new TextEncoder().encode(jsonStr);
+        const keyBytes = new TextEncoder().encode(XOR_SECRET);
+        const xored = new Uint8Array(bytes.length);
+        for (let i = 0; i < bytes.length; i++) {
+          xored[i] = bytes[i] ^ keyBytes[i % keyBytes.length];
         }
-
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-        if (requireInput) setTimeout(() => inputEl.focus(), 50);
-
-        const cleanup = (result) => {
-          modal.classList.add('hidden');
-          modal.classList.remove('flex');
-          confirmBtn.onclick = null;
-          cancelBtn.onclick = null;
-          inputEl.onkeydown = null;
-          resolve(result);
-        };
-
-        confirmBtn.onclick = () => {
-          if (requireInput) {
-            cleanup({ confirmed: true, value: inputEl.value.trim() });
-          } else {
-            cleanup({ confirmed: true });
-          }
-        };
-
-        cancelBtn.onclick = () => cleanup({ confirmed: false, value: null });
-
-        inputEl.onkeydown = (e) => {
-          if (e.key === 'Enter') {
-            e.preventDefault();
-            confirmBtn.click();
-          }
-        };
-      });
-    }
-
-    function copyTextToClipboard(text, label = "Code") {
-      const textarea = document.createElement('textarea');
-      textarea.value = text;
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        document.execCommand('copy');
-        showToast(`${label} copied to clipboard!`, 'success');
-      } catch (err) {
-        showToast(`Could not copy automatically: ${text}`, 'info');
+        let binary = '';
+        for (let i = 0; i < xored.length; i++) {
+          binary += String.fromCharCode(xored[i]);
+        }
+        return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
       }
-      document.body.removeChild(textarea);
-    }
 
-    // --- 4. SNOWFALL ANIMATION ---
-    function initSnowfall() {
-      const canvas = document.getElementById('snowCanvas');
-      const ctx = canvas.getContext('2d');
-      let snowActive = true;
-      let width = canvas.width = window.innerWidth;
-      let height = canvas.height = window.innerHeight;
-
-      window.addEventListener('resize', () => {
-        width = canvas.width = window.innerWidth;
-        height = canvas.height = window.innerHeight;
-      });
-
-      const flakes = Array.from({ length: 55 }, () => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        r: Math.random() * 2.5 + 1,
-        d: Math.random() * 0.8 + 0.3,
-        drift: Math.random() * 0.6 - 0.3
-      }));
-
-      function drawSnow() {
-        ctx.clearRect(0, 0, width, height);
-        if (snowActive) {
-          ctx.fillStyle = "rgba(253, 251, 247, 0.55)";
-          ctx.beginPath();
-          for (const f of flakes) {
-            ctx.moveTo(f.x, f.y);
-            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      function decodePayload(encodedStr) {
+        try {
+          let b64 = encodedStr.replace(/-/g, '+').replace(/_/g, '/');
+          while (b64.length % 4) b64 += '=';
+          const binary = atob(b64);
+          const xored = new Uint8Array(binary.length);
+          for (let i = 0; i < binary.length; i++) {
+            xored[i] = binary.charCodeAt(i);
           }
-          ctx.fill();
+          const keyBytes = new TextEncoder().encode(XOR_SECRET);
+          const bytes = new Uint8Array(xored.length);
+          for (let i = 0; i < xored.length; i++) {
+            bytes[i] = xored[i] ^ keyBytes[i % keyBytes.length];
+          }
+          const jsonStr = new TextDecoder().decode(bytes);
+          return JSON.parse(jsonStr);
+        } catch (err) {
+          console.error('Failed to decode reveal link:', err);
+          return null;
+        }
+      }
 
-          for (const f of flakes) {
-            f.y += f.d;
-            f.x += f.drift;
-            if (f.y > height) {
-              f.y = -5;
-              f.x = Math.random() * width;
+      // --- 2. STRICT 1-TO-1 DERANGEMENT SHUFFLE ---
+      function generateStrictDerangement(names) {
+        if (!Array.isArray(names) || names.length < 3) {
+          throw new Error('At least 3 unique participants are required.');
+        }
+        const n = names.length;
+        let receivers = [...names];
+        let valid = false;
+        let attempts = 0;
+
+        while (!valid && attempts < 500) {
+          attempts++;
+          for (let i = n - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [receivers[i], receivers[j]] = [receivers[j], receivers[i]];
+          }
+          valid = true;
+          for (let i = 0; i < n; i++) {
+            if (names[i] === receivers[i]) {
+              valid = false;
+              break;
             }
-            if (f.x > width) f.x = 0;
-            if (f.x < 0) f.x = width;
           }
         }
-        requestAnimationFrame(drawSnow);
-      }
 
-      drawSnow();
-
-      document.getElementById('toggleSnowBtn').addEventListener('click', () => {
-        snowActive = !snowActive;
-        document.getElementById('snowBtnLabel').textContent = snowActive ? 'Snow On' : 'Snow Off';
-      });
-    }
-
-    // --- 5. FIRESTORE PATH HELPERS (RULE 1) ---
-    // Public shared event documents & posts subcollection
-    function getEventDocRef(eventId) {
-      return doc(db, 'artifacts', appId, 'public', 'data', 'secretSantaEvents', eventId);
-    }
-
-    function getEventPostsColRef(eventId) {
-      return collection(db, 'artifacts', appId, 'public', 'data', `secretSantaPosts_${eventId}`);
-    }
-
-    function getEventPostDocRef(eventId, postId) {
-      return doc(db, 'artifacts', appId, 'public', 'data', `secretSantaPosts_${eventId}`, postId);
-    }
-
-    // --- 6. AUTHENTICATION FLOW (RULE 3) ---
-    async function initAuth() {
-      if (!auth) return;
-      try {
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          await signInWithCustomToken(auth, __initial_auth_token);
-        } else {
-          await signInAnonymously(auth);
+        if (!valid) {
+          receivers = names.map((_, idx) => names[(idx + 1) % n]);
         }
-      } catch (err) {
-        console.error("Auth error:", err);
-        showToast("Authentication failed. Please refresh the page.", "error");
-      }
-    }
 
-    onAuthStateChanged(auth, (user) => {
-      if (user) {
-        currentUser = user;
-        document.getElementById('authLoadingBanner').classList.add('hidden');
-        document.getElementById('landingView').classList.remove('hidden');
-        document.getElementById('userAnonAlias').textContent = state.anonAlias;
-
-        // Check URL hash for direct event code sharing (#CODE)
-        const hashCode = window.location.hash.replace('#', '').trim().toUpperCase();
-        if (hashCode && hashCode.length >= 4) {
-          enterEventRoom(hashCode);
+        const assignments = {};
+        for (let i = 0; i < n; i++) {
+          assignments[names[i]] = receivers[i];
         }
-      }
-    });
-
-    // --- 7. LANDING VIEW: CREATE & JOIN EVENT ---
-    function renderDraftParticipants() {
-      const container = document.getElementById('participantChips');
-      const countBadge = document.getElementById('participantCountBadge');
-      countBadge.textContent = `${state.draftParticipants.length} added`;
-
-      if (state.draftParticipants.length === 0) {
-        container.innerHTML = `<span class="text-xs text-evergreen-800/60 italic">No participants added yet. Add at least 3 names.</span>`;
-        return;
+        return assignments;
       }
 
-      container.innerHTML = state.draftParticipants.map((name, index) => `
-        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-evergreen-800/20 text-xs font-bold text-evergreen-950 shadow-sm">
-          <span>🎅 ${escapeHTML(name)}</span>
-          <button type="button" data-remove-idx="${index}" class="text-crimson-600 hover:text-crimson-700 font-bold ml-1 px-1">×</button>
-        </span>
-      `).join('');
+      // --- 3. HELPERS & UI FEEDBACK ---
+      function generateFestiveAlias() {
+        const adjs = ['Jingle', 'Velvet', 'Cocoa', 'Frosty', 'Sneaky', 'Twinkling', 'Crimson', 'Peppermint', 'Midnight', 'Sparkling'];
+        const nouns = ['Elf', 'Reindeer', 'Yeti', 'Nutcracker', 'Snowman', 'Gingerbread', 'Polar Bear', 'Sleigh Bell', 'Sugarplum', 'Icicle'];
+        const num = Math.floor(10 + Math.random() * 89);
+        return `${adjs[Math.floor(Math.random() * adjs.length)]} ${nouns[Math.floor(Math.random() * nouns.length)]} #${num}`;
+      }
 
-      container.querySelectorAll('[data-remove-idx]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const idx = parseInt(btn.getAttribute('data-remove-idx'), 10);
-          state.draftParticipants.splice(idx, 1);
-          renderDraftParticipants();
+      function escapeHTML(str) {
+        const div = document.createElement('div');
+        div.textContent = str;
+        return div.innerHTML;
+      }
+
+      function showToast(message, type = 'info') {
+        const container = document.getElementById('toastContainer');
+        const toast = document.createElement('div');
+        const colors = {
+          success: 'bg-evergreen-900 border-gold-400 text-cream-50',
+          error: 'bg-crimson-700 border-cream-50 text-white',
+          info: 'bg-cream-50 border-evergreen-900 text-evergreen-950'
+        };
+        const icons = { success: '🎄', error: '⚠️', info: '✨' };
+        toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl border-2 shadow-xl text-xs sm:text-sm font-semibold transition-all duration-300 ${colors[type] || colors.info}`;
+        toast.innerHTML = `<span class="text-base">${icons[type] || '✨'}</span><span class="flex-1">${escapeHTML(message)}</span>`;
+        container.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          setTimeout(() => toast.remove(), 300);
+        }, 3600);
+      }
+
+      function openModal({ icon = '🎄', title, message, requireInput = false, inputPlaceholder = 'Enter value', confirmText = 'Confirm' }) {
+        return new Promise((resolve) => {
+          const modal = document.getElementById('customModal');
+          const inputWrap = document.getElementById('modalInputWrapper');
+          const inputEl = document.getElementById('modalInput');
+          const confirmBtn = document.getElementById('modalConfirmBtn');
+          const cancelBtn = document.getElementById('modalCancelBtn');
+
+          document.getElementById('modalIcon').textContent = icon;
+          document.getElementById('modalTitle').textContent = title;
+          document.getElementById('modalMessage').textContent = message;
+          confirmBtn.textContent = confirmText;
+
+          if (requireInput) {
+            inputWrap.classList.remove('hidden');
+            inputEl.type = inputPlaceholder.toLowerCase().includes('pin') ? 'password' : 'text';
+            inputEl.maxLength = inputPlaceholder.toLowerCase().includes('pin') ? 4 : 120;
+            inputEl.value = '';
+            inputEl.placeholder = inputPlaceholder;
+          } else {
+            inputWrap.classList.add('hidden');
+          }
+
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+          if (requireInput) setTimeout(() => inputEl.focus(), 50);
+
+          const cleanup = (res) => {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            confirmBtn.onclick = null;
+            cancelBtn.onclick = null;
+            inputEl.onkeydown = null;
+            resolve(res);
+          };
+
+          confirmBtn.onclick = () => cleanup({ confirmed: true, value: requireInput ? inputEl.value.trim() : null });
+          cancelBtn.onclick = () => cleanup({ confirmed: false, value: null });
+          inputEl.onkeydown = (e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              confirmBtn.click();
+            }
+          };
         });
-      });
-    }
-
-    function addDraftParticipant() {
-      const input = document.getElementById('newParticipantInput');
-      const rawName = input.value.trim();
-      if (!rawName) return;
-
-      // Prevent duplicate names (case-insensitive)
-      const exists = state.draftParticipants.some(p => p.toLowerCase() === rawName.toLowerCase());
-      if (exists) {
-        showToast(`"${rawName}" is already in the list!`, 'error');
-        return;
       }
 
-      state.draftParticipants.push(rawName);
-      input.value = '';
-      input.focus();
-      renderDraftParticipants();
-    }
-
-    document.getElementById('addParticipantBtn').addEventListener('click', addDraftParticipant);
-    document.getElementById('newParticipantInput').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        addDraftParticipant();
-      }
-    });
-
-    // Set default date to Dec 25 of current year
-    const defaultDateInput = document.getElementById('eventDateInput');
-    if (defaultDateInput) {
-      defaultDateInput.value = `${new Date().getFullYear()}-12-25`;
-    }
-
-    // Create Event Submission
-    document.getElementById('createEventForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (!currentUser) return;
-
-      const eventName = document.getElementById('eventNameInput').value.trim();
-      const adminPin = document.getElementById('adminPinInput').value.trim();
-      const budget = document.getElementById('budgetInput').value.trim();
-      const eventDate = document.getElementById('eventDateInput').value;
-
-      if (state.draftParticipants.length < 3) {
-        showToast("Please add at least 3 unique participants for a valid Secret Santa draw.", "error");
-        return;
+      function copyToClipboard(text, label = 'Link') {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(`${label} copied to clipboard!`, 'success');
+        } catch (err) {
+          showToast('Copy failed. Please copy manually.', 'error');
+        }
+        document.body.removeChild(ta);
       }
 
-      if (!/^\d{4}$/.test(adminPin)) {
-        showToast("Admin PIN must be exactly 4 digits.", "error");
-        return;
+      function getBaseShareUrl() {
+        return window.location.origin + window.location.pathname;
       }
 
-      const btn = document.getElementById('createEventSubmitBtn');
-      btn.disabled = true;
-      btn.textContent = "Creating Event...";
+      function buildParticipantRevealUrl(eventObj, giverName) {
+        const receiverName = eventObj.assignments[giverName];
+        const payload = {
+          t: eventObj.title,
+          b: eventObj.budget,
+          g: giverName,
+          r: receiverName,
+          bid: eventObj.boardId || ''
+        };
+        return `${getBaseShareUrl()}#reveal=${encodePayload(payload)}`;
+      }
 
-      try {
-        const eventCode = generateEventCode();
-        const eventPayload = {
-          eventCode,
-          eventName,
-          adminPin,
-          budget,
-          eventDate,
-          participants: [...state.draftParticipants],
-          isDrawn: false,
-          assignments: {}, // Locked once drawn
-          claimedPins: {}, // Maps participantName -> 4-digit PIN
+      function buildGroupBoardUrl(boardId, title) {
+        const params = new URLSearchParams();
+        params.set('board', boardId);
+        params.set('title', title);
+        return `${getBaseShareUrl()}#${params.toString()}`;
+      }
+
+      // --- 4. JSONSTORAGE CLOUD BOARD + LOCALSTORAGE FALLBACK ---
+      async function createSharedCloudBoard(title) {
+        const initialData = {
+          title,
           createdAt: Date.now(),
-          createdBy: currentUser.uid
+          posts: [
+            {
+              id: 'welcome_' + Date.now(),
+              category: 'clue',
+              text: 'Welcome to the Secret Santa Anonymous Board! Drop gift wishlists, fun dares for your recipient, or sneaky clues here.',
+              alias: 'North Pole Post Office',
+              reactions: { '🎄': 1, '🎁': 1, '😂': 0, '🔥': 0 },
+              completed: false,
+              createdAt: Date.now()
+            }
+          ]
         };
 
-        await setDoc(getEventDocRef(eventCode), eventPayload);
-        showToast(`Event "${eventName}" created! Code: ${eventCode}`, "success");
+        try {
+          const controller = new AbortController();
+          const timeout = setTimeout(() => controller.abort(), 5000);
+          const response = await fetch(JSONSTORAGE_API, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(initialData),
+            signal: controller.signal
+          });
+          clearTimeout(timeout);
 
-        // Reset form
-        state.draftParticipants = [];
-        renderDraftParticipants();
-        e.target.reset();
+          if (!response.ok) throw new Error('JSONStorage create failed');
+          const result = await response.json();
+          // JSONStorage returns { uri: "https://api.jsonstorage.net/v1/json/<id>" }
+          const uriParts = (result.uri || '').split('/');
+          const binId = uriParts[uriParts.length - 1];
+          if (!binId) throw new Error('Missing bin ID');
 
-        await enterEventRoom(eventCode);
-      } catch (err) {
-        console.error("Create event error:", err);
-        showToast("Could not create event. Please try again.", "error");
-      } finally {
-        btn.disabled = false;
-        btn.innerHTML = `<span>🎄 Create Secret Santa Event</span>`;
+          localStorage.setItem(STORAGE_BOARD_FALLBACK_PREFIX + binId, JSON.stringify(initialData));
+          return { boardId: binId, isCloud: true };
+        } catch (err) {
+          console.warn('Using local fallback board:', err);
+          const localId = 'local_' + Math.random().toString(36).substring(2, 10);
+          localStorage.setItem(STORAGE_BOARD_FALLBACK_PREFIX + localId, JSON.stringify(initialData));
+          return { boardId: localId, isCloud: false };
+        }
       }
-    });
 
-    // Join Event Submission
-    document.getElementById('joinEventForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const code = document.getElementById('joinCodeInput').value.trim().toUpperCase();
-      if (!code) return;
-      await enterEventRoom(code);
-    });
+      async function fetchBoardPosts(boardId) {
+        if (!boardId) return [];
+        const localKey = STORAGE_BOARD_FALLBACK_PREFIX + boardId;
 
-    // Launch Instant Demo Event
-    document.getElementById('launchDemoBtn').addEventListener('click', async () => {
-      if (!currentUser) return;
-      const btn = document.getElementById('launchDemoBtn');
-      btn.disabled = true;
-      btn.innerHTML = `<span>⏳</span> Preparing Demo Room...`;
-
-      try {
-        const demoCode = "DEMO" + Math.floor(10 + Math.random() * 89);
-        const demoParticipants = ["Aarav", "Priya", "Rohan", "Meera", "Kabir"];
-        const assignments = generateStrictDerangement(demoParticipants);
-
-        const demoEvent = {
-          eventCode: demoCode,
-          eventName: "North Pole Demo Exchange",
-          adminPin: "1234",
-          budget: "₹1,000 / $25",
-          eventDate: "2026-12-25",
-          participants: demoParticipants,
-          isDrawn: true, // Pre-drawn so user can immediately test PIN claiming & reveal!
-          assignments,
-          claimedPins: {
-            "Kabir": "0000" // Example of one already claimed slot
-          },
-          createdAt: Date.now(),
-          createdBy: currentUser.uid
-        };
-
-        await setDoc(getEventDocRef(demoCode), demoEvent);
-
-        // Seed sample anonymous posts
-        const samplePosts = [
-          {
-            category: "task",
-            text: "Secret Dare for my recipient: Compliment someone's shoes today without explaining why! 👟✨",
-            alias: "Twinkling Elf #42",
-            reactions: { "🎄": 2, "😂": 3, "🎁": 1, "✅": 0 },
-            completed: false,
-            createdAt: Date.now() - 120000
-          },
-          {
-            category: "wish",
-            text: "Gift Hint: I'm obsessed with specialty coffee, scented candles, or anything dark chocolate! ☕🍫",
-            alias: "Cozy Reindeer #19",
-            reactions: { "🎄": 1, "😂": 0, "🎁": 4, "✅": 0 },
-            completed: false,
-            createdAt: Date.now() - 60000
-          },
-          {
-            category: "clue",
-            text: "Clue from your Santa: My name has 5 letters and I sit near the window. Watch your desk tomorrow! 👀🎅",
-            alias: "Sneaky Nutcracker #88",
-            reactions: { "🎄": 3, "😂": 2, "🎁": 1, "✅": 1 },
-            completed: true,
-            createdAt: Date.now() - 10000
+        if (!boardId.startsWith('local_')) {
+          try {
+            const controller = new AbortController();
+            const timeout = setTimeout(() => controller.abort(), 5000);
+            const res = await fetch(`${JSONSTORAGE_API}/${encodeURIComponent(boardId)}`, {
+              cache: 'no-store',
+              signal: controller.signal
+            });
+            clearTimeout(timeout);
+            if (res.ok) {
+              const data = await res.json();
+              state.isCloudBoard = true;
+              if (data.title) state.boardTitle = data.title;
+              localStorage.setItem(localKey, JSON.stringify(data));
+              return Array.isArray(data.posts) ? data.posts : [];
+            }
+          } catch (err) {
+            console.warn('Cloud fetch fallback to local:', err);
           }
-        ];
-
-        for (const post of samplePosts) {
-          await addDoc(getEventPostsColRef(demoCode), post);
         }
 
-        showToast(`Demo Event Ready! Try claiming "Aarav" or "Priya" with any 4-digit PIN.`, "success");
-        await enterEventRoom(demoCode);
-      } catch (err) {
-        console.error("Demo launch failed:", err);
-        showToast("Failed to launch demo room.", "error");
-      } finally {
-        btn.disabled = false;
-        btn.innerHTML = `<span>⚡</span> Try Live Demo Event`;
+        state.isCloudBoard = false;
+        try {
+          const cached = JSON.parse(localStorage.getItem(localKey) || '{}');
+          if (cached.title) state.boardTitle = cached.title;
+          return Array.isArray(cached.posts) ? cached.posts : [];
+        } catch (_) {
+          return [];
+        }
       }
-    });
 
-    // --- 8. ENTERING & SUBSCRIBING TO AN EVENT ROOM ---
-    async function enterEventRoom(eventCode) {
-      if (!currentUser) return;
+      async function saveBoardPosts(boardId, updatedPosts) {
+        const localKey = STORAGE_BOARD_FALLBACK_PREFIX + boardId;
+        const payload = {
+          title: state.boardTitle,
+          updatedAt: Date.now(),
+          posts: updatedPosts
+        };
+        localStorage.setItem(localKey, JSON.stringify(payload));
 
-      try {
-        const snap = await getDoc(getEventDocRef(eventCode));
-        if (!snap.exists()) {
-          showToast(`No Secret Santa event found with code "${eventCode}".`, "error");
+        if (!boardId.startsWith('local_')) {
+          try {
+            const res = await fetch(`${JSONSTORAGE_API}/${encodeURIComponent(boardId)}`, {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+            if (res.ok) {
+              state.isCloudBoard = true;
+              return true;
+            }
+          } catch (err) {
+            console.warn('Cloud PUT failed, saved locally:', err);
+          }
+        }
+        return false;
+      }
+
+      // --- 5. VIEW SWITCHING & ROUTING ---
+      function showView(viewId) {
+        ['organizerView', 'privateRevealView', 'boardView'].forEach((id) => {
+          document.getElementById(id).classList.add('hidden');
+        });
+        document.getElementById(viewId).classList.remove('hidden');
+
+        const navHomeBtn = document.getElementById('navHomeBtn');
+        if (viewId === 'organizerView') {
+          navHomeBtn.classList.add('hidden');
+          stopBoardPolling();
+        } else {
+          navHomeBtn.classList.remove('hidden');
+        }
+      }
+
+      function handleRouteFromHash() {
+        const rawHash = window.location.hash.replace(/^#/, '');
+
+        if (rawHash.startsWith('reveal=')) {
+          const encoded = rawHash.slice('reveal='.length);
+          const decoded = decodePayload(encoded);
+          if (decoded && decoded.g && decoded.r) {
+            state.activeReveal = decoded;
+            renderPrivateRevealView();
+            showView('privateRevealView');
+            return;
+          } else {
+            showToast('Invalid or corrupted Secret Santa link.', 'error');
+          }
+        }
+
+        if (rawHash.startsWith('board=')) {
+          const params = new URLSearchParams(rawHash);
+          const bid = params.get('board');
+          const title = params.get('title') || 'Secret Santa Board';
+          if (bid) {
+            openBoardView(bid, title, false);
+            return;
+          }
+        }
+
+        renderOrganizerView();
+        showView('organizerView');
+      }
+
+      // --- 6. ORGANIZER SETUP & DASHBOARD LOGIC ---
+      function loadSavedOrganizerEvent() {
+        try {
+          const raw = localStorage.getItem(STORAGE_EVENT_KEY);
+          if (raw) {
+            state.lockedEvent = JSON.parse(raw);
+          }
+        } catch (_) {
+          state.lockedEvent = null;
+        }
+      }
+
+      function renderDraftParticipants() {
+        const container = document.getElementById('participantChips');
+        const badge = document.getElementById('participantCountBadge');
+        badge.textContent = `${state.draftParticipants.length} added`;
+
+        if (state.draftParticipants.length === 0) {
+          container.innerHTML = `<span class="text-xs text-evergreen-800/60 italic">No participants added yet. Add at least 3 names to run the 1-to-1 draw.</span>`;
           return;
         }
 
-        // Clean up previous listeners
-        if (state.unsubscribeEvent) state.unsubscribeEvent();
-        if (state.unsubscribePosts) state.unsubscribePosts();
-
-        state.currentEventId = eventCode;
-        state.unlockedParticipant = null;
-        state.selectedParticipantForPin = null;
-        state.isEnvelopeFlipped = false;
-
-        // Track in session history
-        if (!state.sessionEvents.includes(eventCode)) {
-          state.sessionEvents.push(eventCode);
-          renderRecentSessionEvents();
-        }
-
-        window.location.hash = eventCode;
-
-        // Switch Views
-        document.getElementById('landingView').classList.add('hidden');
-        document.getElementById('eventRoomView').classList.remove('hidden');
-        document.getElementById('headerEventBadge').classList.remove('hidden');
-        document.getElementById('headerEventBadge').classList.add('flex');
-        document.getElementById('headerEventCode').textContent = eventCode;
-
-        // Subscribe to live Event document updates
-        state.unsubscribeEvent = onSnapshot(
-          getEventDocRef(eventCode),
-          (docSnap) => {
-            if (docSnap.exists()) {
-              state.currentEventData = docSnap.data();
-              renderEventRoom();
-            }
-          },
-          (error) => {
-            console.error("Event snapshot error:", error);
-            showToast("Lost sync with event room.", "error");
-          }
-        );
-
-        // Subscribe to live Anonymous Board posts (RULE 2: Simple collection query, sort in JS)
-        state.unsubscribePosts = onSnapshot(
-          getEventPostsColRef(eventCode),
-          (querySnap) => {
-            const posts = [];
-            querySnap.forEach((d) => {
-              posts.push({ id: d.id, ...d.data() });
-            });
-            // Sort newest first in memory
-            posts.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-            state.posts = posts;
-            renderAnonymousBoard();
-          },
-          (error) => {
-            console.error("Posts snapshot error:", error);
-          }
-        );
-
-      } catch (err) {
-        console.error("Error entering room:", err);
-        showToast("Unable to open event room.", "error");
-      }
-    }
-
-    function leaveEventRoom() {
-      if (state.unsubscribeEvent) state.unsubscribeEvent();
-      if (state.unsubscribePosts) state.unsubscribePosts();
-      state.currentEventId = null;
-      state.currentEventData = null;
-      state.unlockedParticipant = null;
-      window.location.hash = '';
-
-      document.getElementById('eventRoomView').classList.add('hidden');
-      document.getElementById('headerEventBadge').classList.add('hidden');
-      document.getElementById('headerEventBadge').classList.remove('flex');
-      document.getElementById('landingView').classList.remove('hidden');
-    }
-
-    function renderRecentSessionEvents() {
-      const box = document.getElementById('recentEventsBox');
-      const list = document.getElementById('recentEventsList');
-      if (state.sessionEvents.length === 0) {
-        box.classList.add('hidden');
-        return;
-      }
-      box.classList.remove('hidden');
-      list.innerHTML = state.sessionEvents.map(code => `
-        <button type="button" data-rejoin="${code}" class="px-3 py-1 rounded-lg bg-evergreen-900 text-gold-400 font-mono text-xs font-bold hover:bg-evergreen-800 transition">
-          #${code}
-        </button>
-      `).join('');
-
-      list.querySelectorAll('[data-rejoin]').forEach(btn => {
-        btn.addEventListener('click', () => enterEventRoom(btn.getAttribute('data-rejoin')));
-      });
-    }
-
-    document.getElementById('leaveEventBtn').addEventListener('click', leaveEventRoom);
-    document.getElementById('brandLogo').addEventListener('click', leaveEventRoom);
-    document.getElementById('copyCodeBtn').addEventListener('click', () => {
-      if (state.currentEventId) copyTextToClipboard(state.currentEventId, "Event Code");
-    });
-    document.getElementById('shareInviteBtn').addEventListener('click', () => {
-      if (!state.currentEventData) return;
-      const inviteText = `🎅 Join our Secret Santa "${state.currentEventData.eventName}"!\nEvent Code: ${state.currentEventId}\nOpen the app and enter the code to draw your match & post anonymous tasks!`;
-      copyTextToClipboard(inviteText, "Invite Message");
-    });
-
-    // --- 9. RENDERING EVENT ROOM (HEADER, DRAW TAB, HOST TAB) ---
-    function renderEventRoom() {
-      const ev = state.currentEventData;
-      if (!ev) return;
-
-      // Update Header Info
-      document.getElementById('roomEventTitle').textContent = ev.eventName;
-      document.getElementById('roomBudget').textContent = ev.budget;
-      document.getElementById('roomDate').textContent = ev.eventDate;
-      document.getElementById('roomCodeLarge').textContent = ev.eventCode;
-      document.getElementById('roomParticipantTotal').textContent = ev.participants.length;
-
-      const statusPill = document.getElementById('roomStatusPill');
-      if (ev.isDrawn) {
-        statusPill.textContent = "🔒 Names Drawn & Locked";
-        statusPill.className = "px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-400/30";
-      } else {
-        statusPill.textContent = "⏳ Waiting for Draw";
-        statusPill.className = "px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-gold-500/20 text-gold-400 border border-gold-500/30";
-      }
-
-      // Render Draw Tab States
-      const preDrawNotice = document.getElementById('preDrawNotice');
-      const identitySelectorCard = document.getElementById('identitySelectorCard');
-      const revealEnvelopeSection = document.getElementById('revealEnvelopeSection');
-
-      if (!ev.isDrawn) {
-        preDrawNotice.classList.remove('hidden');
-        identitySelectorCard.classList.add('hidden');
-        revealEnvelopeSection.classList.add('hidden');
-
-        document.getElementById('preDrawParticipantsList').innerHTML = ev.participants.map(p => `
-          <span class="px-3 py-1 rounded-xl bg-white border border-evergreen-800/20 text-xs font-bold text-evergreen-900">
-            🎅 ${escapeHTML(p)}
+        container.innerHTML = state.draftParticipants.map((name, idx) => `
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-evergreen-800/20 text-xs font-bold text-evergreen-950 shadow-sm">
+            <span>🎅 ${escapeHTML(name)}</span>
+            <button type="button" data-del-idx="${idx}" class="text-crimson-600 hover:text-crimson-700 font-extrabold ml-1 px-1">×</button>
           </span>
         `).join('');
-      } else {
-        preDrawNotice.classList.add('hidden');
 
-        if (state.unlockedParticipant && ev.assignments[state.unlockedParticipant]) {
-          // Show Unlocked Envelope
-          identitySelectorCard.classList.add('hidden');
-          revealEnvelopeSection.classList.remove('hidden');
-
-          document.getElementById('activeUserDisplayName').textContent = state.unlockedParticipant;
-          document.getElementById('assignedRecipientName').textContent = ev.assignments[state.unlockedParticipant];
-          document.getElementById('revealCardDate').textContent = ev.eventDate;
-          document.getElementById('revealCardBudget').textContent = ev.budget;
-        } else {
-          // Show Participant Claim Grid
-          revealEnvelopeSection.classList.add('hidden');
-          identitySelectorCard.classList.remove('hidden');
-          renderClaimGrid();
-        }
-      }
-
-      // Render Host Tab Controls & Status
-      renderHostTab();
-    }
-
-    function renderClaimGrid() {
-      const ev = state.currentEventData;
-      const grid = document.getElementById('claimParticipantGrid');
-      const claimedPins = ev.claimedPins || {};
-
-      grid.innerHTML = ev.participants.map(name => {
-        const isClaimed = Boolean(claimedPins[name]);
-        const isSelected = state.selectedParticipantForPin === name;
-        return `
-          <button type="button" data-claim-name="${escapeHTML(name)}"
-            class="p-3.5 rounded-2xl border-2 text-left transition flex items-center justify-between ${
-              isSelected
-                ? 'border-crimson-600 bg-crimson-600/10 shadow-md'
-                : 'border-evergreen-800/15 bg-white hover:border-gold-500'
-            }">
-            <div class="flex items-center gap-2.5">
-              <span class="text-xl">${isClaimed ? '🔐' : '✉️'}</span>
-              <div>
-                <p class="font-bold text-sm text-evergreen-950">${escapeHTML(name)}</p>
-                <p class="text-[11px] ${isClaimed ? 'text-crimson-600 font-semibold' : 'text-evergreen-800/70'}">
-                  ${isClaimed ? 'PIN Protected' : 'Tap to claim & set PIN'}
-                </p>
-              </div>
-            </div>
-            <span class="text-xs font-bold text-evergreen-900">→</span>
-          </button>
-        `;
-      }).join('');
-
-      grid.querySelectorAll('[data-claim-name]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const name = btn.getAttribute('data-claim-name');
-          state.selectedParticipantForPin = name;
-          renderClaimGrid();
-          updatePinActionBox();
+        container.querySelectorAll('[data-del-idx]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const i = parseInt(btn.getAttribute('data-del-idx'), 10);
+            state.draftParticipants.splice(i, 1);
+            renderDraftParticipants();
+          });
         });
-      });
-
-      updatePinActionBox();
-    }
-
-    function updatePinActionBox() {
-      const box = document.getElementById('pinActionBox');
-      const name = state.selectedParticipantForPin;
-      if (!name || !state.currentEventData) {
-        box.classList.add('hidden');
-        return;
       }
 
-      box.classList.remove('hidden');
-      const isClaimed = Boolean((state.currentEventData.claimedPins || {})[name]);
-      document.getElementById('selectedParticipantLabel').textContent = name;
-      const tag = document.getElementById('pinStatusTag');
-      const helper = document.getElementById('pinHelperText');
-      const btn = document.getElementById('unlockMatchBtn');
+      function addDraftParticipant() {
+        const input = document.getElementById('newParticipantInput');
+        const name = input.value.trim();
+        if (!name) return;
 
-      if (isClaimed) {
-        tag.textContent = "🔐 PIN Locked";
-        tag.className = "px-2.5 py-1 rounded-lg text-xs font-bold bg-crimson-600/15 text-crimson-700";
-        helper.textContent = `Enter the 4-digit PIN you previously set for ${name} to view your Secret Santa match.`;
-        btn.textContent = "Unlock Envelope 🔓";
-      } else {
-        tag.textContent = "✨ Unclaimed";
-        tag.className = "px-2.5 py-1 rounded-lg text-xs font-bold bg-gold-500/25 text-evergreen-900";
-        helper.textContent = `First time opening? Choose a personal 4-digit PIN for ${name} so nobody else can peek at your draw.`;
-        btn.textContent = "Set PIN & Reveal ✉️";
-      }
-
-      document.getElementById('participantPinInput').value = '';
-      document.getElementById('participantPinInput').focus();
-    }
-
-    // Handle Claim / Unlock Envelope Form
-    document.getElementById('unlockMatchForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const name = state.selectedParticipantForPin;
-      const ev = state.currentEventData;
-      if (!name || !ev || !currentUser) return;
-
-      const enteredPin = document.getElementById('participantPinInput').value.trim();
-      if (!/^\d{4}$/.test(enteredPin)) {
-        showToast("Please enter a valid 4-digit numeric PIN.", "error");
-        return;
-      }
-
-      const claimedPins = ev.claimedPins || {};
-      const existingPin = claimedPins[name];
-
-      if (existingPin) {
-        // Verify PIN
-        if (enteredPin !== existingPin) {
-          showToast("Incorrect PIN for this participant.", "error");
+        if (state.draftParticipants.some((p) => p.toLowerCase() === name.toLowerCase())) {
+          showToast(`"${name}" is already in the participant list!`, 'error');
           return;
         }
-        state.unlockedParticipant = name;
-        state.isEnvelopeFlipped = false;
-        document.getElementById('revealCardInner').classList.remove('rotate-y-180');
-        renderEventRoom();
-        showToast(`Welcome back, ${name}!`, "success");
-      } else {
-        // Save new PIN to Firestore
-        try {
-          await updateDoc(getEventDocRef(state.currentEventId), {
-            [`claimedPins.${name}`]: enteredPin
-          });
-          state.unlockedParticipant = name;
-          state.isEnvelopeFlipped = false;
-          document.getElementById('revealCardInner').classList.remove('rotate-y-180');
-          renderEventRoom();
-          showToast(`PIN saved for ${name}! Tap the envelope to reveal.`, "success");
-        } catch (err) {
-          console.error("Failed to save PIN:", err);
-          showToast("Could not claim envelope. Try again.", "error");
-        }
-      }
-    });
 
-    // Envelope Flip & Lock Controls
-    document.getElementById('flipEnvelopeBtn').addEventListener('click', () => {
-      state.isEnvelopeFlipped = true;
-      document.getElementById('revealCardInner').classList.add('rotate-y-180');
-    });
-
-    document.getElementById('hideMatchBtn').addEventListener('click', (e) => {
-      e.stopPropagation();
-      state.isEnvelopeFlipped = false;
-      document.getElementById('revealCardInner').classList.remove('rotate-y-180');
-    });
-
-    document.getElementById('switchPersonBtn').addEventListener('click', () => {
-      state.unlockedParticipant = null;
-      state.selectedParticipantForPin = null;
-      state.isEnvelopeFlipped = false;
-      document.getElementById('revealCardInner').classList.remove('rotate-y-180');
-      renderEventRoom();
-    });
-
-    document.getElementById('jumpToBoardBtn').addEventListener('click', (e) => {
-      e.stopPropagation();
-      switchRoomTab('boardTab');
-    });
-
-    document.getElementById('goToHostFromDrawBtn').addEventListener('click', () => {
-      switchRoomTab('hostTab');
-    });
-
-    // --- 10. HOST TAB & ONE-TIME DRAW ENGINE ---
-    function renderHostTab() {
-      const ev = state.currentEventData;
-      if (!ev) return;
-
-      const actionWrapper = document.getElementById('hostDrawActionWrapper');
-      const addLateBox = document.getElementById('addLateParticipantBox');
-
-      if (ev.isDrawn) {
-        actionWrapper.innerHTML = `
-          <div class="px-4 py-2.5 rounded-2xl bg-emerald-900/10 border border-emerald-700/30 text-emerald-900 text-xs font-bold flex items-center gap-2">
-            <span>🔒</span>
-            <span>Draw Completed &amp; Permanently Locked</span>
-          </div>
-        `;
-        addLateBox.classList.add('hidden');
-      } else {
-        actionWrapper.innerHTML = `
-          <button id="triggerDrawBtnDynamic" class="px-6 py-3.5 rounded-2xl bg-crimson-600 hover:bg-crimson-700 text-white font-bold text-sm shadow-lg transition flex items-center gap-2">
-            <span>🎲</span>
-            <span>Run 1-Time Name Draw</span>
-          </button>
-        `;
-        addLateBox.classList.remove('hidden');
-
-        document.getElementById('triggerDrawBtnDynamic').addEventListener('click', handleTriggerOneTimeDraw);
-      }
-
-      // Render Participant Claim Status List
-      const claimedPins = ev.claimedPins || {};
-      const claimedCount = Object.keys(claimedPins).length;
-      document.getElementById('claimedProgressText').textContent = `${claimedCount} / ${ev.participants.length} Claimed`;
-
-      document.getElementById('hostParticipantStatusList').innerHTML = ev.participants.map(name => {
-        const claimed = Boolean(claimedPins[name]);
-        return `
-          <div class="px-3.5 py-2.5 rounded-xl bg-cream-100 border border-cream-200 flex items-center justify-between text-xs">
-            <span class="font-bold text-evergreen-950">🎅 ${escapeHTML(name)}</span>
-            <span class="px-2 py-0.5 rounded-md font-semibold ${claimed ? 'bg-emerald-600/15 text-emerald-800' : 'bg-evergreen-900/10 text-evergreen-800/70'}">
-              ${claimed ? '✓ Claimed' : 'Unclaimed'}
-            </span>
-          </div>
-        `;
-      }).join('');
-    }
-
-    async function handleTriggerOneTimeDraw() {
-      const ev = state.currentEventData;
-      if (!ev || ev.isDrawn) return;
-
-      if (ev.participants.length < 3) {
-        showToast("At least 3 participants are required before drawing.", "error");
-        return;
-      }
-
-      const res = await openModal({
-        icon: '🎲',
-        title: 'Lock In 1-Time Secret Santa Draw?',
-        message: `This will randomly assign all ${ev.participants.length} participants in a strict 1-to-1 loop (nobody draws themselves). Once executed, the draw is permanently locked and cannot be re-run. Enter your Host Admin PIN to proceed:`,
-        requireInput: true,
-        inputPlaceholder: '4-Digit Admin PIN',
-        confirmText: 'Draw & Lock Names'
-      });
-
-      if (!res.confirmed) return;
-
-      if (res.value !== ev.adminPin) {
-        showToast("Invalid Host Admin PIN.", "error");
-        return;
-      }
-
-      try {
-        const assignments = generateStrictDerangement(ev.participants);
-        await updateDoc(getEventDocRef(state.currentEventId), {
-          isDrawn: true,
-          assignments,
-          drawnAt: Date.now()
-        });
-        showToast("🎉 Names drawn and permanently locked! Everyone can now reveal their match.", "success");
-        switchRoomTab('drawTab');
-      } catch (err) {
-        console.error("Draw failed:", err);
-        showToast("Failed to save draw assignments.", "error");
-      }
-    }
-
-    // Add Late Participant (Before Draw)
-    document.getElementById('lateParticipantForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const ev = state.currentEventData;
-      if (!ev || ev.isDrawn) return;
-
-      const input = document.getElementById('lateParticipantInput');
-      const newName = input.value.trim();
-      if (!newName) return;
-
-      if (ev.participants.some(p => p.toLowerCase() === newName.toLowerCase())) {
-        showToast(`"${newName}" is already in this event.`, "error");
-        return;
-      }
-
-      const res = await openModal({
-        icon: '🔐',
-        title: 'Verify Host PIN',
-        message: `Enter the Host Admin PIN to add "${newName}" to the participant list.`,
-        requireInput: true,
-        inputPlaceholder: '4-Digit Admin PIN',
-        confirmText: 'Add Participant'
-      });
-
-      if (!res.confirmed) return;
-      if (res.value !== ev.adminPin) {
-        showToast("Incorrect Host Admin PIN.", "error");
-        return;
-      }
-
-      try {
-        await updateDoc(getEventDocRef(state.currentEventId), {
-          participants: [...ev.participants, newName]
-        });
+        state.draftParticipants.push(name);
         input.value = '';
-        showToast(`${newName} added to the exchange!`, "success");
-      } catch (err) {
-        console.error("Error adding participant:", err);
-        showToast("Could not add participant.", "error");
-      }
-    });
-
-    // --- 11. ANONYMOUS TASK, CLUE & WISHLIST BOARD ---
-    document.getElementById('createPostForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (!currentUser || !state.currentEventId) return;
-
-      const text = document.getElementById('anonPostInput').value.trim();
-      const category = document.querySelector('input[name="postCategory"]:checked')?.value || 'task';
-      if (!text) return;
-
-      const btn = document.getElementById('submitPostBtn');
-      btn.disabled = true;
-
-      try {
-        await addDoc(getEventPostsColRef(state.currentEventId), {
-          text,
-          category,
-          alias: state.anonAlias,
-          reactions: { "🎄": 0, "🎁": 0, "😂": 0, "✅": 0 },
-          completed: false,
-          createdAt: Date.now()
-        });
-
-        document.getElementById('anonPostInput').value = '';
-        showToast("Posted anonymously to the board!", "success");
-      } catch (err) {
-        console.error("Post error:", err);
-        showToast("Could not post message.", "error");
-      } finally {
-        btn.disabled = false;
-      }
-    });
-
-    function renderAnonymousBoard() {
-      const feed = document.getElementById('anonymousPostsFeed');
-      const emptyState = document.getElementById('emptyBoardState');
-      const countBadge = document.getElementById('boardCountBadge');
-
-      countBadge.textContent = state.posts.length;
-
-      const filtered = state.postFilter === 'all'
-        ? state.posts
-        : state.posts.filter(p => p.category === state.postFilter);
-
-      if (filtered.length === 0) {
-        feed.innerHTML = '';
-        emptyState.classList.remove('hidden');
-        return;
+        input.focus();
+        renderDraftParticipants();
       }
 
-      emptyState.classList.add('hidden');
-
-      const categoryMeta = {
-        task: { label: '🎯 Secret Task', badgeClass: 'bg-crimson-600/15 text-crimson-700 border-crimson-600/20' },
-        wish: { label: '🎁 Gift Hint', badgeClass: 'bg-evergreen-900/15 text-evergreen-900 border-evergreen-900/20' },
-        clue: { label: '🕵️ Santa Clue', badgeClass: 'bg-gold-500/25 text-evergreen-950 border-gold-500/40' }
-      };
-
-      feed.innerHTML = filtered.map(post => {
-        const meta = categoryMeta[post.category] || categoryMeta.task;
-        const reactions = post.reactions || { "🎄": 0, "🎁": 0, "😂": 0, "✅": 0 };
-        const isDone = Boolean(post.completed);
-
-        return `
-          <article class="bg-cream-50 text-evergreen-950 rounded-3xl p-5 shadow-lg border-2 ${isDone ? 'border-emerald-500/60 bg-cream-100/90' : 'border-cream-200'} flex flex-col justify-between gap-4 transition">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="px-2.5 py-1 rounded-xl text-[11px] font-bold border ${meta.badgeClass}">
-                  ${meta.label}
-                </span>
-                <span class="text-[11px] font-semibold text-evergreen-800/70">
-                  🎭 ${escapeHTML(post.alias || 'Mystery Elf')}
-                </span>
-              </div>
-
-              <p class="text-sm sm:text-base text-evergreen-950 font-medium leading-relaxed ${isDone ? 'line-through opacity-75' : ''}">
-                ${escapeHTML(post.text)}
-              </p>
-            </div>
-
-            <div class="pt-3 border-t border-cream-200 flex flex-wrap items-center justify-between gap-2">
-              <!-- Emoji Reaction Buttons -->
-              <div class="flex items-center gap-1.5">
-                ${["🎄", "🎁", "😂", "✅"].map(emoji => `
-                  <button type="button" data-react-post="${post.id}" data-emoji="${emoji}"
-                    class="px-2.5 py-1 rounded-xl bg-white hover:bg-gold-400/30 border border-evergreen-800/15 text-xs font-bold flex items-center gap-1 transition active:scale-95">
-                    <span>${emoji}</span>
-                    <span class="text-evergreen-900">${reactions[emoji] || 0}</span>
-                  </button>
-                `).join('')}
-              </div>
-
-              <!-- Mark Task Done Toggle -->
-              <button type="button" data-toggle-done="${post.id}"
-                class="px-3 py-1 rounded-xl text-[11px] font-bold transition ${
-                  isDone
-                    ? 'bg-emerald-600 text-white'
-                    : 'bg-evergreen-900/10 text-evergreen-900 hover:bg-evergreen-900 hover:text-cream-50'
-                }">
-                ${isDone ? '✓ Completed' : 'Mark Done'}
-              </button>
-            </div>
-          </article>
-        `;
-      }).join('');
-
-      // Attach Reaction Listeners
-      feed.querySelectorAll('[data-react-post]').forEach(btn => {
-        btn.addEventListener('click', async () => {
-          const postId = btn.getAttribute('data-react-post');
-          const emoji = btn.getAttribute('data-emoji');
-          const targetPost = state.posts.find(p => p.id === postId);
-          if (!targetPost || !state.currentEventId) return;
-
-          const currentCount = (targetPost.reactions && targetPost.reactions[emoji]) || 0;
-          try {
-            await updateDoc(getEventPostDocRef(state.currentEventId, postId), {
-              [`reactions.${emoji}`]: currentCount + 1
-            });
-          } catch (err) {
-            console.error("Reaction error:", err);
-          }
-        });
-      });
-
-      // Attach Toggle Done Listeners
-      feed.querySelectorAll('[data-toggle-done]').forEach(btn => {
-        btn.addEventListener('click', async () => {
-          const postId = btn.getAttribute('data-toggle-done');
-          const targetPost = state.posts.find(p => p.id === postId);
-          if (!targetPost || !state.currentEventId) return;
-
-          try {
-            await updateDoc(getEventPostDocRef(state.currentEventId, postId), {
-              completed: !targetPost.completed
-            });
-          } catch (err) {
-            console.error("Toggle complete error:", err);
-          }
-        });
-      });
-    }
-
-    // Board Category Filters
-    document.querySelectorAll('.board-filter-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        state.postFilter = btn.getAttribute('data-filter');
-        document.querySelectorAll('.board-filter-btn').forEach(b => {
-          b.className = "board-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-evergreen-800 text-cream-100 hover:bg-evergreen-700";
-        });
-        btn.className = "board-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-gold-500 text-evergreen-950 shadow";
-        renderAnonymousBoard();
-      });
-    });
-
-    // --- 12. TAB NAVIGATION ---
-    function switchRoomTab(tabId) {
-      document.querySelectorAll('.room-tab-panel').forEach(panel => {
-        panel.classList.add('hidden');
-      });
-      document.getElementById(tabId).classList.remove('hidden');
-
-      document.querySelectorAll('.room-tab-btn').forEach(btn => {
-        if (btn.getAttribute('data-tab') === tabId) {
-          btn.className = "room-tab-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 bg-crimson-600 text-white shadow";
-        } else {
-          btn.className = "room-tab-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 text-cream-200 hover:bg-evergreen-800/60";
+      document.getElementById('addParticipantBtn').addEventListener('click', addDraftParticipant);
+      document.getElementById('newParticipantInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          addDraftParticipant();
         }
       });
-    }
 
-    document.querySelectorAll('.room-tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        switchRoomTab(btn.getAttribute('data-tab'));
+      document.getElementById('createEventForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (state.draftParticipants.length < 3) {
+          showToast('Please add at least 3 unique participants.', 'error');
+          return;
+        }
+
+        const title = document.getElementById('eventNameInput').value.trim();
+        const budget = document.getElementById('budgetInput').value.trim();
+        const btn = document.getElementById('runDrawSubmitBtn');
+        btn.disabled = true;
+        btn.innerHTML = `<span>⏳ Creating 1-to-1 Draw &amp; Board...</span>`;
+
+        try {
+          const assignments = generateStrictDerangement(state.draftParticipants);
+          const boardMeta = await createSharedCloudBoard(title);
+
+          const lockedEvent = {
+            title,
+            budget,
+            participants: [...state.draftParticipants],
+            assignments,
+            boardId: boardMeta.boardId,
+            isCloudBoard: boardMeta.isCloud,
+            createdAt: Date.now()
+          };
+
+          localStorage.setItem(STORAGE_EVENT_KEY, JSON.stringify(lockedEvent));
+          state.lockedEvent = lockedEvent;
+          state.draftParticipants = [];
+          renderDraftParticipants();
+          e.target.reset();
+
+          showToast('1-to-1 Secret Santa Draw locked! Share each person’s WhatsApp link.', 'success');
+          renderOrganizerView();
+        } catch (err) {
+          console.error(err);
+          showToast('Could not complete draw. Please try again.', 'error');
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = `<span>🎲 Draw Names &amp; Generate WhatsApp Links</span>`;
+        }
       });
-    });
 
-    // --- BOOTSTRAP ---
-    window.addEventListener('DOMContentLoaded', () => {
-      initSnowfall();
-      initAuth();
-    });
+      function renderOrganizerView() {
+        const createCard = document.getElementById('createEventCard');
+        const dashCard = document.getElementById('organizerDashboardCard');
+
+        if (!state.lockedEvent) {
+          createCard.classList.remove('hidden');
+          dashCard.classList.add('hidden');
+          return;
+        }
+
+        createCard.classList.add('hidden');
+        dashCard.classList.remove('hidden');
+
+        const ev = state.lockedEvent;
+        document.getElementById('dashEventTitle').textContent = ev.title;
+        document.getElementById('dashEventBudget').textContent = ev.budget;
+        document.getElementById('dashParticipantCount').textContent = ev.participants.length;
+
+        const syncPill = document.getElementById('syncStatusPill');
+        syncPill.textContent = ev.isCloudBoard ? '☁️ Live Multi-Phone Board Ready' : '📱 Local Board Ready';
+
+        const listEl = document.getElementById('participantLinksList');
+        listEl.innerHTML = ev.participants.map((giver, idx) => {
+          const revealUrl = buildParticipantRevealUrl(ev, giver);
+          const waMessage = `🎅 Ho Ho Ho ${giver}! You're invited to *${ev.title}* (${ev.budget}).\n\nTap your private link to reveal your Secret Santa match & post anonymous tasks:\n${revealUrl}`;
+          const waHref = `https://wa.me/?text=${encodeURIComponent(waMessage)}`;
+
+          return `
+            <div class="p-4 rounded-2xl bg-cream-100 border border-cream-200 flex flex-col justify-between gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-8 h-8 rounded-xl bg-evergreen-900 text-gold-400 font-bold text-xs flex items-center justify-center">
+                    ${idx + 1}
+                  </span>
+                  <div>
+                    <p class="font-bold text-sm sm:text-base text-evergreen-950">${escapeHTML(giver)}</p>
+                    <p class="text-[11px] text-evergreen-800/75">
+                      Match: <span class="inline-block px-2 py-0.5 rounded bg-evergreen-900/10 font-mono text-[10px] tracking-wider select-none">🔒 ENCRYPTED</span>
+                    </p>
+                  </div>
+                </div>
+                <a href="${revealUrl}" class="text-[11px] font-bold text-crimson-600 hover:underline">
+                  Preview →
+                </a>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2 pt-1">
+                <a href="${waHref}" target="_blank" rel="noopener noreferrer"
+                  class="py-2.5 px-3 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-evergreen-950 font-extrabold text-xs text-center shadow-sm transition flex items-center justify-center gap-1.5">
+                  <span>💬</span>
+                  <span>WhatsApp</span>
+                </a>
+                <button type="button" data-copy-url="${escapeHTML(revealUrl)}" data-giver="${escapeHTML(giver)}"
+                  class="py-2.5 px-3 rounded-xl bg-white hover:bg-evergreen-900 hover:text-cream-50 border border-evergreen-800/20 text-evergreen-950 font-bold text-xs transition flex items-center justify-center gap-1.5">
+                  <span>🔗</span>
+                  <span>Copy Link</span>
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        listEl.querySelectorAll('[data-copy-url]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const url = btn.getAttribute('data-copy-url');
+            const giver = btn.getAttribute('data-giver');
+            copyToClipboard(url, `${giver}'s secret link`);
+          });
+        });
+      }
+
+      document.getElementById('resetNewEventBtn').addEventListener('click', async () => {
+        const res = await openModal({
+          icon: '⚠️',
+          title: 'Start a Brand New Event?',
+          message: 'This will clear the current locked event from this browser so you can create a new draw. Existing WhatsApp links already sent will still work for participants.',
+          confirmText: 'Clear & Start New'
+        });
+        if (!res.confirmed) return;
+        localStorage.removeItem(STORAGE_EVENT_KEY);
+        state.lockedEvent = null;
+        renderOrganizerView();
+        showToast('Ready to set up a new Secret Santa event!', 'info');
+      });
+
+      document.getElementById('dashOpenBoardBtn').addEventListener('click', () => {
+        if (!state.lockedEvent) return;
+        openBoardView(state.lockedEvent.boardId, state.lockedEvent.title, false);
+      });
+
+      document.getElementById('shareBoardWhatsAppBtn').addEventListener('click', () => {
+        if (!state.lockedEvent) return;
+        const boardUrl = buildGroupBoardUrl(state.lockedEvent.boardId, state.lockedEvent.title);
+        const msg = `📜 Join our *${state.lockedEvent.title}* Anonymous Task & Wishlist Board!\nPost gift hints, secret dares, and Santa clues anonymously:\n${boardUrl}`;
+        window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+      });
+
+      document.getElementById('copyBoardLinkBtn').addEventListener('click', () => {
+        if (!state.lockedEvent) return;
+        const boardUrl = buildGroupBoardUrl(state.lockedEvent.boardId, state.lockedEvent.title);
+        copyToClipboard(boardUrl, 'Group Board Link');
+      });
+
+      // Instant Demo Event Button
+      document.getElementById('launchDemoBtn').addEventListener('click', async () => {
+        const btn = document.getElementById('launchDemoBtn');
+        btn.disabled = true;
+        btn.innerHTML = `<span>⏳ Building Demo...</span>`;
+        try {
+          const demoNames = ['Aarav', 'Priya', 'Rohan', 'Meera', 'Kabir'];
+          const assignments = generateStrictDerangement(demoNames);
+          const boardMeta = await createSharedCloudBoard('North Pole Demo Exchange');
+
+          // Seed fun sample tasks/wishes
+          const samplePosts = [
+            {
+              id: 'demo_1',
+              category: 'task',
+              text: 'Secret Dare for my recipient: Wear something red or green to tomorrow’s morning meeting! 🎄',
+              alias: 'Twinkling Elf #42',
+              reactions: { '🎄': 2, '🎁': 1, '😂': 3, '🔥': 1 },
+              completed: false,
+              createdAt: Date.now() - 120000
+            },
+            {
+              id: 'demo_2',
+              category: 'wish',
+              text: 'Wishlist Hint: I love dark chocolate, scented candles, or a cozy coffee mug! ☕🍫',
+              alias: 'Cocoa Reindeer #19',
+              reactions: { '🎄': 1, '🎁': 4, '😂': 0, '🔥': 2 },
+              completed: false,
+              createdAt: Date.now() - 60000
+            }
+          ];
+          await saveBoardPosts(boardMeta.boardId, samplePosts);
+
+          const demoEvent = {
+            title: 'North Pole Demo Exchange',
+            budget: '₹1,000 max • Dec 25',
+            participants: demoNames,
+            assignments,
+            boardId: boardMeta.boardId,
+            isCloudBoard: boardMeta.isCloud,
+            createdAt: Date.now()
+          };
+
+          localStorage.setItem(STORAGE_EVENT_KEY, JSON.stringify(demoEvent));
+          state.lockedEvent = demoEvent;
+          renderOrganizerView();
+          showToast('Demo Event created! Tap "WhatsApp" or "Preview" next to any name.', 'success');
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = `<span>⚡</span> Try Demo Event`;
+        }
+      });
+
+      // Open Standalone Board via Code/Link
+      document.getElementById('openStandaloneBoardBtn').addEventListener('click', async () => {
+        const defaultId = state.lockedEvent ? state.lockedEvent.boardId : '';
+        const res = await openModal({
+          icon: '📜',
+          title: 'Open Anonymous Task Board',
+          message: 'Paste a Board Link or Board ID shared by your organizer:',
+          requireInput: true,
+          inputPlaceholder: defaultId || 'Paste Board Link or ID',
+          confirmText: 'Open Board'
+        });
+        if (!res.confirmed || !res.value) return;
+
+        let bid = res.value;
+        let title = 'Secret Santa Board';
+        if (bid.includes('board=')) {
+          const hashPart = bid.split('#')[1] || bid;
+          const params = new URLSearchParams(hashPart);
+          bid = params.get('board') || bid;
+          title = params.get('title') || title;
+        }
+        openBoardView(bid, title, false);
+      });
+
+      // --- 7. PRIVATE REVEAL VIEW LOGIC ---
+      function renderPrivateRevealView() {
+        const rev = state.activeReveal;
+        if (!rev) return;
+
+        document.getElementById('revealEventTitle').textContent = rev.t || 'Secret Santa Exchange';
+        document.getElementById('revealEventBudget').textContent = rev.b || 'Holiday Gift';
+        document.getElementById('revealGiverNameFront').textContent = rev.g;
+        document.getElementById('revealGiverNameBack').textContent = rev.g;
+        document.getElementById('assignedRecipientName').textContent = rev.r;
+
+        // Reset card flip state
+        document.getElementById('revealCardInner').classList.remove('rotate-y-180');
+
+        // Check if user set an optional device PIN lock for this link
+        const pinKey = STORAGE_PIN_PREFIX + encodeURIComponent(rev.g + '_' + (rev.t || ''));
+        const savedPin = localStorage.getItem(pinKey);
+        const pinGate = document.getElementById('revealPinGateCard');
+        const cardContainer = document.getElementById('revealCardContainer');
+
+        if (savedPin) {
+          document.getElementById('pinGateGiverName').textContent = rev.g;
+          pinGate.classList.remove('hidden');
+          cardContainer.classList.add('hidden');
+          document.getElementById('devicePinEntryInput').value = '';
+        } else {
+          pinGate.classList.add('hidden');
+          cardContainer.classList.remove('hidden');
+        }
+      }
+
+      document.getElementById('unlockDevicePinForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const rev = state.activeReveal;
+        if (!rev) return;
+        const pinKey = STORAGE_PIN_PREFIX + encodeURIComponent(rev.g + '_' + (rev.t || ''));
+        const savedPin = localStorage.getItem(pinKey);
+        const entered = document.getElementById('devicePinEntryInput').value.trim();
+        if (entered === savedPin) {
+          document.getElementById('revealPinGateCard').classList.add('hidden');
+          document.getElementById('revealCardContainer').classList.remove('hidden');
+          showToast('Envelope unlocked!', 'success');
+        } else {
+          showToast('Incorrect 4-digit PIN.', 'error');
+        }
+      });
+
+      document.getElementById('setDevicePinBtn').addEventListener('click', async () => {
+        const rev = state.activeReveal;
+        if (!rev) return;
+        const res = await openModal({
+          icon: '🔐',
+          title: 'Set Screen Lock PIN',
+          message: 'Set a 4-digit PIN on this device so nobody borrowing your phone can open your Secret Santa match:',
+          requireInput: true,
+          inputPlaceholder: '4-Digit PIN',
+          confirmText: 'Save PIN'
+        });
+        if (!res.confirmed) return;
+        if (!/^\d{4}$/.test(res.value || '')) {
+          showToast('Please enter exactly 4 digits.', 'error');
+          return;
+        }
+        const pinKey = STORAGE_PIN_PREFIX + encodeURIComponent(rev.g + '_' + (rev.t || ''));
+        localStorage.setItem(pinKey, res.value);
+        showToast('4-digit screen lock PIN saved on this device!', 'success');
+      });
+
+      document.getElementById('flipEnvelopeBtn').addEventListener('click', () => {
+        document.getElementById('revealCardInner').classList.add('rotate-y-180');
+      });
+
+      document.getElementById('hideMatchBtn').addEventListener('click', () => {
+        document.getElementById('revealCardInner').classList.remove('rotate-y-180');
+      });
+
+      function openBoardFromReveal() {
+        const rev = state.activeReveal;
+        if (!rev) return;
+        const bid = rev.bid || ('local_' + encodeURIComponent(rev.t || 'default'));
+        openBoardView(bid, rev.t || 'Secret Santa Board', true);
+      }
+
+      document.getElementById('goToBoardFromRevealBtn').addEventListener('click', openBoardFromReveal);
+      document.getElementById('revealBottomBoardBtn').addEventListener('click', openBoardFromReveal);
+
+      // --- 8. ANONYMOUS TASK & WISHLIST BOARD LOGIC ---
+      async function openBoardView(boardId, title, cameFromReveal = false) {
+        state.boardId = boardId;
+        state.boardTitle = title;
+        document.getElementById('boardEventTitle').textContent = title;
+        document.getElementById('userAnonAlias').textContent = state.anonAlias;
+
+        const backToRevealBtn = document.getElementById('backToRevealBtn');
+        if (cameFromReveal && state.activeReveal) {
+          backToRevealBtn.classList.remove('hidden');
+        } else {
+          backToRevealBtn.classList.add('hidden');
+        }
+
+        showView('boardView');
+        await refreshBoardData();
+        startBoardPolling();
+      }
+
+      async function refreshBoardData() {
+        if (!state.boardId) return;
+        const posts = await fetchBoardPosts(state.boardId);
+        posts.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        state.posts = posts;
+
+        const syncBadge = document.getElementById('boardSyncBadge');
+        if (state.isCloudBoard) {
+          syncBadge.textContent = '🟢 Live Multi-Phone Sync';
+          syncBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30';
+        } else {
+          syncBadge.textContent = '📱 Device Board Mode';
+          syncBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-gold-500/20 text-gold-400 border border-gold-500/30';
+        }
+
+        renderBoardPosts();
+      }
+
+      function startBoardPolling() {
+        stopBoardPolling();
+        state.pollTimer = setInterval(() => {
+          if (!document.getElementById('boardView').classList.contains('hidden')) {
+            refreshBoardData();
+          }
+        }, 12000);
+      }
+
+      function stopBoardPolling() {
+        if (state.pollTimer) {
+          clearInterval(state.pollTimer);
+          state.pollTimer = null;
+        }
+      }
+
+      document.getElementById('refreshBoardBtn').addEventListener('click', async () => {
+        await refreshBoardData();
+        showToast('Board refreshed!', 'info');
+      });
+
+      document.getElementById('backToRevealBtn').addEventListener('click', () => {
+        stopBoardPolling();
+        showView('privateRevealView');
+      });
+
+      document.getElementById('rerollAliasBtn').addEventListener('click', () => {
+        state.anonAlias = generateFestiveAlias();
+        document.getElementById('userAnonAlias').textContent = state.anonAlias;
+      });
+
+      document.getElementById('shareBoardFromViewBtn').addEventListener('click', () => {
+        if (!state.boardId) return;
+        const url = buildGroupBoardUrl(state.boardId, state.boardTitle);
+        const msg = `📜 Join our *${state.boardTitle}* Anonymous Task & Wishlist Board!\n${url}`;
+        window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+      });
+
+      document.getElementById('createPostForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!state.boardId) return;
+
+        const text = document.getElementById('anonPostInput').value.trim();
+        const category = document.querySelector('input[name="postCategory"]:checked')?.value || 'task';
+        if (!text) return;
+
+        const btn = document.getElementById('submitPostBtn');
+        btn.disabled = true;
+
+        try {
+          // Fetch latest first to avoid overwriting concurrent posts from other phones
+          const latestPosts = await fetchBoardPosts(state.boardId);
+          const newPost = {
+            id: 'post_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+            category,
+            text,
+            alias: state.anonAlias,
+            reactions: { '🎄': 0, '🎁': 0, '😂': 0, '🔥': 0 },
+            completed: false,
+            createdAt: Date.now()
+          };
+          const updated = [newPost, ...latestPosts];
+          await saveBoardPosts(state.boardId, updated);
+          state.posts = updated;
+          document.getElementById('anonPostInput').value = '';
+          renderBoardPosts();
+          showToast('Posted anonymously!', 'success');
+        } catch (err) {
+          console.error(err);
+          showToast('Could not post message.', 'error');
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      function renderBoardPosts() {
+        const feed = document.getElementById('anonymousPostsFeed');
+        const empty = document.getElementById('emptyBoardState');
+        document.getElementById('boardTotalCount').textContent = state.posts.length;
+
+        const filtered = state.postFilter === 'all'
+          ? state.posts
+          : state.posts.filter((p) => p.category === state.postFilter);
+
+        if (filtered.length === 0) {
+          feed.innerHTML = '';
+          empty.classList.remove('hidden');
+          return;
+        }
+
+        empty.classList.add('hidden');
+
+        const metaMap = {
+          task: { label: '🎯 Secret Task', cls: 'bg-crimson-600/15 text-crimson-700 border-crimson-600/20' },
+          wish: { label: '🎁 Gift Wishlist', cls: 'bg-evergreen-900/15 text-evergreen-900 border-evergreen-900/20' },
+          clue: { label: '🕵️ Santa Clue', cls: 'bg-gold-500/25 text-evergreen-950 border-gold-500/40' }
+        };
+
+        feed.innerHTML = filtered.map((post) => {
+          const meta = metaMap[post.category] || metaMap.task;
+          const reactions = post.reactions || { '🎄': 0, '🎁': 0, '😂': 0, '🔥': 0 };
+          const done = Boolean(post.completed);
+
+          return `
+            <article class="bg-cream-50 text-evergreen-950 rounded-3xl p-5 shadow-lg border-2 ${done ? 'border-emerald-500/60 bg-cream-100/90' : 'border-cream-200'} flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="px-2.5 py-1 rounded-xl text-[11px] font-bold border ${meta.cls}">${meta.label}</span>
+                  <span class="text-[11px] font-semibold text-evergreen-800/75">🎭 ${escapeHTML(post.alias || 'Mystery Elf')}</span>
+                </div>
+                <p class="text-sm sm:text-base text-evergreen-950 font-medium leading-relaxed ${done ? 'line-through opacity-70' : ''}">
+                  ${escapeHTML(post.text)}
+                </p>
+              </div>
+
+              <div class="pt-3 border-t border-cream-200 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                  ${['🎄', '🎁', '😂', '🔥'].map((emoji) => `
+                    <button type="button" data-react-id="${post.id}" data-emoji="${emoji}"
+                      class="px-2.5 py-1 rounded-xl bg-white hover:bg-gold-400/30 border border-evergreen-800/15 text-xs font-bold flex items-center gap-1 transition active:scale-95">
+                      <span>${emoji}</span>
+                      <span>${reactions[emoji] || 0}</span>
+                    </button>
+                  `).join('')}
+                </div>
+
+                <button type="button" data-done-id="${post.id}"
+                  class="px-3 py-1 rounded-xl text-[11px] font-bold transition ${
+                    done ? 'bg-emerald-600 text-white' : 'bg-evergreen-900/10 text-evergreen-900 hover:bg-evergreen-900 hover:text-cream-50'
+                  }">
+                  ${done ? '✓ Completed' : 'Mark Done'}
+                </button>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        feed.querySelectorAll('[data-react-id]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const id = btn.getAttribute('data-react-id');
+            const emoji = btn.getAttribute('data-emoji');
+            const updated = state.posts.map((p) => {
+              if (p.id !== id) return p;
+              const nextReactions = { ...(p.reactions || { '🎄': 0, '🎁': 0, '😂': 0, '🔥': 0 }) };
+              nextReactions[emoji] = (nextReactions[emoji] || 0) + 1;
+              return { ...p, reactions: nextReactions };
+            });
+            state.posts = updated;
+            renderBoardPosts();
+            await saveBoardPosts(state.boardId, updated);
+          });
+        });
+
+        feed.querySelectorAll('[data-done-id]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const id = btn.getAttribute('data-done-id');
+            const updated = state.posts.map((p) => (p.id === id ? { ...p, completed: !p.completed } : p));
+            state.posts = updated;
+            renderBoardPosts();
+            await saveBoardPosts(state.boardId, updated);
+          });
+        });
+      }
+
+      document.querySelectorAll('.board-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.postFilter = btn.getAttribute('data-filter');
+          document.querySelectorAll('.board-filter-btn').forEach((b) => {
+            b.className = 'board-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-evergreen-800 text-cream-100 hover:bg-evergreen-700';
+          });
+          btn.className = 'board-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-gold-500 text-evergreen-950 shadow';
+          renderBoardPosts();
+        });
+      });
+
+      // --- 9. HEADER NAVIGATION & SNOWFALL ---
+      function goHome() {
+        window.history.replaceState(null, '', window.location.pathname);
+        renderOrganizerView();
+        showView('organizerView');
+      }
+
+      document.getElementById('brandLogo').addEventListener('click', goHome);
+      document.getElementById('navHomeBtn').addEventListener('click', goHome);
+
+      function initSnowfall() {
+        const canvas = document.getElementById('snowCanvas');
+        const ctx = canvas.getContext('2d');
+        let snowOn = true;
+        let w = (canvas.width = window.innerWidth);
+        let h = (canvas.height = window.innerHeight);
+
+        window.addEventListener('resize', () => {
+          w = canvas.width = window.innerWidth;
+          h = canvas.height = window.innerHeight;
+        });
+
+        const flakes = Array.from({ length: 50 }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 2.5 + 1,
+          d: Math.random() * 0.8 + 0.3,
+          drift: Math.random() * 0.6 - 0.3
+        }));
+
+        function loop() {
+          ctx.clearRect(0, 0, w, h);
+          if (snowOn) {
+            ctx.fillStyle = 'rgba(253, 251, 247, 0.5)';
+            ctx.beginPath();
+            for (const f of flakes) {
+              ctx.moveTo(f.x, f.y);
+              ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            }
+            ctx.fill();
+            for (const f of flakes) {
+              f.y += f.d;
+              f.x += f.drift;
+              if (f.y > h) { f.y = -5; f.x = Math.random() * w; }
+              if (f.x > w) f.x = 0;
+              if (f.x < 0) f.x = w;
+            }
+          }
+          requestAnimationFrame(loop);
+        }
+        loop();
+
+        document.getElementById('toggleSnowBtn').addEventListener('click', () => {
+          snowOn = !snowOn;
+          document.getElementById('snowBtnLabel').textContent = snowOn ? 'Snow On' : 'Snow Off';
+        });
+      }
+
+      // --- 10. INITIALIZE APP IMMEDIATELY ---
+      window.addEventListener('hashchange', handleRouteFromHash);
+      window.addEventListener('DOMContentLoaded', () => {
+        initSnowfall();
+        loadSavedOrganizerEvent();
+        handleRouteFromHash();
+      });
+    })();
   </script>
 </body>
 </html>
